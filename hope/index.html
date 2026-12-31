@@ -1,0 +1,587 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:type" content="article"><meta property="og:title" content="성찰이 희망을 품다"><meta property="og:description" content="60대 소년의 2026, 그리고 2027 · 생각을 나누는 김정태"><meta property="og:url" content="https://kjt0102434-maker.github.io/gtec-form/hope/"><meta property="og:image" content="https://kjt0102434-maker.github.io/gtec-form/hope/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="성찰이 희망을 품다"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="60대 소년의 2026, 그리고 2027 · 생각을 나누는 김정태"><title>성찰이 희망을 품다</title>
+<meta name="claude:search" content="지난 한 해를 돌아보고 새해 희망을 나누는 HTML 슬라이드 27장. 새벽 바다에서 시작해 제자, 기업, 박사과정, 사람과 책, 가족, 성장 여섯 장을 지나 아침 바다로 밝아진다. 휴대폰에서는 위로 밀어 한 장씩, 컴퓨터에서는 화살표로 넘겨 본다. 한 해 성찰, 연말 회고, 신년 계획 발표 자료.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:"SH Serif";font-weight:400 700;font-display:block;src:url(b0692b2e1f.woff2) format("woff2")}
+@font-face{font-family:"SH Sans";font-weight:400;font-display:block;src:url(d12e1c44a8.woff2) format("woff2")}
+@font-face{font-family:"SH Sans";font-weight:700;font-display:block;src:url(c9cde2eb07.woff2) format("woff2")}
+@font-face{font-family:"SH Pen";font-weight:400;font-display:block;src:url(726f0a004a.woff2) format("woff2")}
+/* 배치: 한 줄(수평선)이 모든 화면을 지나간다. 발표 = 16:9 한 장씩, 휴대폰 = 9:16 한 화면에 한 장씩 */
+:root{
+  color-scheme:dark;
+  --night:#0a1024; --deep:#13223f; --slate:#22334a; --ink:#1b2a44;
+  --paper:#f2f3f0; --mist:#c9d3e2; --line:#f0b65a;
+  --serif:"SH Serif","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --sans:"SH Sans","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pen:"SH Pen","Nanum Pen Script",cursive;
+  --bar:52px;
+  --u:min(calc(100vw / 1600), calc((100vh - var(--bar)) / 900));
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night);color:var(--paper)}
+body{font-family:var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--line);outline-offset:2px;border-radius:4px}
+h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
+.em{color:var(--line)}
+.note{display:none}
+
+/* ---------- 발표 화면 ---------- */
+.deck #stage{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden}
+.deck .s{--side:calc(50vw - 800*var(--u));position:absolute;left:0;top:50%;width:100%;height:calc(900*var(--u));transform:translateY(-50%);overflow:hidden;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility 0s .5s}
+.deck .s.on{visibility:visible;opacity:1;transition:opacity .6s ease}
+.deck .pc{position:absolute;left:50%;top:0;width:calc(1600*var(--u));height:100%;margin-left:calc(-800*var(--u))}
+.deck .bg{position:absolute;left:calc(-1*var(--side));width:100vw;max-width:none;height:56.25vw;top:calc((900*var(--u) - 56.25vw)*.7172);object-fit:cover}
+.deck .abs{position:absolute}
+.deck .eyebrow{font-size:calc(28*var(--u)*var(--z,1));font-weight:700;color:var(--line)}
+.deck .cap{font-size:calc(26*var(--u)*var(--z,1));line-height:1.5}
+
+/* 1쪽 */
+.deck .s1 .txt{position:absolute;left:calc(110*var(--u));top:calc(126*var(--u))}
+.deck .s1 h1{font-size:calc(136*var(--u)*var(--z,1));line-height:1.22;letter-spacing:-.035em}
+.deck .s1 .sub{font-size:calc(44*var(--u)*var(--z,1));margin-top:calc(34*var(--u));color:var(--mist);font-family:var(--serif)}
+.deck .s1 .by{position:absolute;left:calc(114*var(--u));top:calc(700*var(--u));font-size:calc(34*var(--u)*var(--z,1));color:var(--mist)}
+.deck .horizon{position:absolute;left:calc(-1*var(--side));top:71.72%;height:calc(3.5*var(--u));width:100vw;background:linear-gradient(90deg,#ffdf9c,#f6b14a 60%,#f6b14a00);transform-origin:left}
+.deck.move .s1.on .horizon{animation:draw 2.6s cubic-bezier(.3,.1,.2,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* 5쪽 */
+.s5{background:var(--deep)}
+.deck .s5 figure{position:absolute;left:calc(-1*var(--side));top:0;width:calc(610*var(--u) + var(--side));height:100%}
+.deck .s5 figure img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.deck .s5 .body{position:absolute;left:calc(700*var(--u));right:calc(70*var(--u));top:calc(104*var(--u))}
+.deck .s5 h2{font-size:calc(67*var(--u)*var(--z,1));line-height:1.3;letter-spacing:-.03em;margin-top:calc(16*var(--u))}
+.deck .s5 .lead{font-size:calc(38*var(--u)*var(--z,1));line-height:1.55;color:var(--mist);margin-top:calc(30*var(--u))}
+.deck .s5 blockquote{margin-top:calc(26*var(--u));font-family:var(--serif);font-size:calc(43*var(--u)*var(--z,1));line-height:1.68;letter-spacing:-.02em}
+.s5 blockquote .ul{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:.07em;text-underline-offset:.26em}
+.deck .s5 .reply{margin-top:calc(34*var(--u));font-size:calc(38*var(--u)*var(--z,1));line-height:1.55;color:var(--mist)}
+
+/* 8쪽 */
+.s8{background:var(--slate)}
+.deck .s8 .photo{--W:calc(1010*var(--u) + var(--side));position:absolute;right:calc(-1*var(--side));top:0;width:var(--W);height:calc(628*var(--u));overflow:hidden}
+.deck .s8 .photo img{position:absolute;width:var(--W);max-width:none;height:auto;top:calc(-.1267*var(--W));left:0}
+.s8 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--slate) 0,#22334a00 26%)}
+.pen{position:absolute;font-family:var(--pen);color:#22304a;white-space:nowrap;z-index:1;transform-origin:left bottom}
+.deck .s8 .pen{left:49.6%;top:calc(.2711*var(--W));font-size:calc(.0653*var(--W));transform:rotate(-7deg)}
+.deck .s8 .txt{position:absolute;left:calc(90*var(--u));top:calc(66*var(--u));width:calc(720*var(--u))}
+.deck .s8 h2{font-size:calc(80*var(--u)*var(--z,1));line-height:1.26;letter-spacing:-.04em;margin-top:calc(14*var(--u))}
+.deck .s8 .say{font-size:calc(39*var(--u)*var(--z,1));line-height:1.6;margin-top:calc(28*var(--u));width:calc(560*var(--u))}
+.deck .steps{position:absolute;left:calc(90*var(--u));right:calc(90*var(--u));top:calc(668*var(--u));display:grid;grid-template-columns:repeat(3,1fr);column-gap:calc(60*var(--u))}
+.steps::before{content:"";position:absolute;background:var(--line)}
+.deck .steps::before{left:calc(-90*var(--u) - var(--side));right:calc(-90*var(--u) - var(--side));top:0;height:calc(3.5*var(--u));transform-origin:left}
+.deck.move .s8.on .steps::before{animation:draw 1.8s .3s cubic-bezier(.3,.1,.2,1) both}
+.deck .steps li{padding-top:calc(24*var(--u));display:grid;grid-template-columns:calc(140*var(--u)) 1fr;column-gap:calc(20*var(--u));align-items:center}
+.steps b{display:block;font-family:var(--serif);font-weight:600}
+.deck .steps b{font-size:calc(40*var(--u)*var(--z,1));line-height:1.35}
+.deck .steps span{font-size:calc(27*var(--u)*var(--z,1));line-height:1.45;color:var(--mist)}
+.steps svg{display:block;width:100%;height:auto}
+
+/* 26쪽 */
+.s26{color:var(--ink);background:#f8dcc3}
+.deck .s26 h2{position:absolute;left:calc(100*var(--u));top:calc(44*var(--u));font-size:calc(100*var(--u)*var(--z,1));letter-spacing:-.035em;line-height:1.25}
+/* 네 가지 희망: 색판 넷. 누구와(이름표) → 무엇을 → 다짐(가장 크게) → 어떤 삶. 판은 글이 길어지면 따라 커진다 */
+.hopes li{--c:#a93a22;--t:#ffe3d3;display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--c);color:#fff;box-shadow:0 .3em 1.4em #0d1a3652}
+.hopes li:nth-child(2){--c:#1f4391;--t:#dbe7ff}.hopes li:nth-child(3){--c:#0d6660;--t:#d3f5ec}.hopes li:nth-child(4){--c:#5b3385;--t:#ecdfff}
+.hopes em{align-self:flex-start;max-width:100%;font-style:normal;font-weight:700;letter-spacing:-.03em;line-height:1.3;background:#fff;color:var(--c);border-radius:.22em;padding:.08em .42em}
+.hopes p{font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.hopes b{display:block;font-family:var(--serif);font-weight:600;letter-spacing:-.045em;line-height:1.24}
+.hopes span{display:block;color:var(--t);line-height:1.35;letter-spacing:-.02em}
+.deck .hopes{position:absolute;left:calc(100*var(--u));top:calc(190*var(--u));width:calc(1400*var(--u));height:calc(588*var(--u));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(min-content,1fr);gap:calc(24*var(--u))}
+.deck .hopes li{border-radius:calc(12*var(--u));padding:calc(14*var(--u)) calc(38*var(--u))}
+.deck .hopes em{font-size:calc(38*var(--u)*var(--z,1))}
+.deck .hopes p{font-size:calc(35*var(--u)*var(--z,1));margin-top:calc(14*var(--u))}
+.deck .hopes b{font-size:calc(70*var(--u)*var(--z,1))}
+.deck .hopes span{font-size:calc(30*var(--u)*var(--z,1));margin-top:calc(4*var(--u))}
+.deck.move .s26.on .hopes li{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.deck.move .s26.on .hopes li:nth-child(2){animation-delay:.18s}.deck.move .s26.on .hopes li:nth-child(3){animation-delay:.36s}.deck.move .s26.on .hopes li:nth-child(4){animation-delay:.54s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.deck .s26 .close{position:absolute;left:calc(100*var(--u));bottom:calc(36*var(--u));font-family:var(--serif);font-weight:600;font-size:calc(42*var(--u)*var(--z,1));color:#fff;text-shadow:0 0 calc(22*var(--u)) #20344f,0 0 calc(6*var(--u)) #20344fcc}
+
+
+/* ---------- 27장 공통 틀: 그림 하나 + 글 한 덩이. 장이 넘어갈수록 새벽에서 아침으로 밝아진다 ---------- */
+.both{--bg:#0a1024;--fg:#f2f3f0;--sub:#c9d3e2;--acc:#f0b65a;--ln:#f0b65a;background:var(--bg);color:var(--fg)}
+.c1 .both{--bg:#0e1d3d}.c2 .both{--bg:#1b2d48;--sub:#ced8e6}.c3 .both{--bg:#1a3d72;--sub:#d6e2f4;--acc:#ffc872;--ln:#ffc872}
+.c4 .both{--bg:#5a2f47;--sub:#f0d9de;--acc:#ffc98a;--ln:#ffc98a}
+.c5 .both{--bg:#fbe4cf;--fg:#3a2219;--sub:#5f4335;--acc:#a63f14;--ln:#d9692b}
+.c6 .both{--bg:#e2eff8;--fg:#15304a;--sub:#35516b;--acc:#b0450f;--ln:#e58a2a}
+.g{background:#0a1024}.g.c1{background:#0e1d3d}.g.c2{background:#1b2d48}.g.c3{background:#1a3d72}.g.c4{background:#5a2f47}.g.c5{background:#fbe4cf}.g.c6{background:#e2eff8}
+.both .fig{overflow:hidden;margin:0}.both .fig img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.both .col{display:flex;flex-direction:column;min-width:0;gap:calc(var(--gap))}
+.both .col>*{flex-shrink:0}
+.both .col .eyebrow{font-size:var(--fs);font-weight:700;color:var(--acc);line-height:1.3;margin-bottom:calc(var(--gap)*-.55)}
+.both .col h2{white-space:nowrap;font-size:var(--fh);line-height:1.27;letter-spacing:-.045em}
+.both .col .lead{font-size:var(--fb);line-height:1.56;color:var(--sub);letter-spacing:-.01em;text-wrap:pretty}
+.one p,.fill p,.five li,.goal span,.four span{text-wrap:balance}
+.both .q{font-family:var(--serif);font-weight:600;font-size:var(--fq);line-height:1.5;letter-spacing:-.035em}
+.ul{text-decoration:underline;text-decoration-color:var(--ln,#f0b65a);text-decoration-thickness:.07em;text-underline-offset:.24em}
+.one{position:relative;padding-top:calc(var(--gap)*.72)}
+.one::before{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--k)*3.5);background:var(--ln);transform-origin:left}
+.move .on .one::before{animation:draw 1.5s .2s cubic-bezier(.3,.1,.2,1) both}
+.one small,.fill small{display:block;font-size:var(--fs);font-weight:700;color:var(--acc);line-height:1.35}
+.one p{font-family:var(--serif);font-weight:600;font-size:calc(var(--fq)*.92);line-height:1.42;letter-spacing:-.04em;margin-top:.12em}
+.fill p{font-family:var(--pen);font-size:calc(var(--fq)*1.32);line-height:1.22;margin-top:.1em;padding-bottom:.1em;border-bottom:calc(var(--k)*3) solid var(--ln)}
+/* 시간줄 */
+.tl{position:relative;display:grid;row-gap:calc(var(--gap)*.42);--dx:calc(var(--fb)*.95)}
+.tl::before{content:"";position:absolute;left:calc(var(--fb)*.24);top:calc(var(--fb)*.75);bottom:calc(var(--fb)*.75);width:calc(var(--k)*3);background:var(--ln)}
+.tl li{position:relative;display:grid;grid-template-columns:calc(var(--fb)*3.45) 1fr;padding-left:var(--dx);font-size:var(--fb);line-height:1.5;align-items:baseline}
+.tl li::before{content:"";position:absolute;left:calc(var(--fb)*.05);top:.53em;width:calc(var(--fb)*.42);height:calc(var(--fb)*.42);border-radius:50%;background:var(--ln)}
+  .yr li{grid-template-columns:calc(var(--fb)*2.9) 1fr}
+.tl b{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.ask{display:grid;gap:calc(var(--gap)*.4);font-family:var(--serif);font-size:var(--fq);line-height:1.45;letter-spacing:-.03em}
+.ask b{font-weight:600;color:var(--acc)}
+.ask li{padding-bottom:.12em;border-bottom:calc(var(--k)*2) solid color-mix(in srgb,var(--ln) 55%,transparent)}
+.ask.k{font-family:var(--sans);font-size:var(--fb)}.ask.k b{font-family:var(--serif);font-size:1.2em;margin-right:.35em}
+.dream small{display:block;font-size:var(--fs);font-weight:700;color:var(--acc);line-height:1.35;margin-bottom:.35em}.dream .ask.k b{margin:0}
+.bub{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--k)*18)}
+.bub i{height:calc(var(--k)*74);border-radius:calc(var(--k)*20) calc(var(--k)*20) calc(var(--k)*20) calc(var(--k)*3);background:linear-gradient(#0e1d3d,#0e1d3d) 20% 38%/46% calc(var(--k)*8) no-repeat,linear-gradient(#0e1d3d99,#0e1d3d99) 40% 68%/66% calc(var(--k)*6) no-repeat,#f0b65a}
+.bub i:nth-child(3n+2){background-color:#ffd694}.bub i:nth-child(4n){background-color:#e39c3c}
+.move .on .bub i{animation:rise .5s both}
+.move .on .bub i:nth-child(n+4){animation-delay:.12s}.move .on .bub i:nth-child(n+7){animation-delay:.24s}.move .on .bub i:nth-child(n+10){animation-delay:.36s}.move .on .bub i:nth-child(n+13){animation-delay:.48s}
+.shops{display:grid;gap:calc(var(--k)*20) calc(var(--k)*22)}
+.shops svg{width:100%;height:auto;display:block}.shops path{fill:#55708f}.shops .lamp{fill:#ffc35c}
+.four{list-style:none;margin:0;padding:0;counter-reset:n;display:grid}
+.four li{counter-increment:n;position:relative}
+.four li::before{content:counter(n);display:grid;place-items:center;font-family:var(--serif);font-weight:600;background:var(--ln);color:#1b2d48;border-radius:50%;width:1.7em;height:1.7em;font-size:calc(var(--fq)*.95)}
+.four b{display:block;font-family:var(--serif);font-weight:600;font-size:var(--fq);line-height:1.35}.four span{display:block;font-size:var(--fb);line-height:1.45;color:var(--sub)}
+.toc{border:calc(var(--k)*4) solid var(--ln);padding:calc(var(--k)*24) calc(var(--k)*30);display:grid;gap:calc(var(--k)*20)}
+.toc i{display:block;height:calc(var(--k)*12);position:relative}.toc u{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#8fb0e0;border-radius:9px}
+.toc i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:7%;background:#8fb0e0;border-radius:9px}.toc .me u,.toc .me::after{background:var(--ln)}
+.mu{display:grid;gap:calc(var(--gap)*.25)}
+.mu li{font-family:var(--serif);font-size:var(--fq);line-height:1.3;letter-spacing:-.04em}
+.mu b{font-weight:600;font-size:1.55em;color:var(--acc);margin-right:.06em}
+.goal{display:grid;gap:calc(var(--k)*20)}
+.goal li{--c:#0d6660;background:var(--c);color:#fff;border-radius:calc(var(--k)*14);padding:calc(var(--k)*22) calc(var(--k)*30)}
+.goal li:nth-child(2){--c:#1f4391}.goal li:nth-child(3){--c:#5d6b7a}
+.goal b{display:block;font-family:var(--serif);font-weight:600;font-size:var(--fq);line-height:1.35}.goal span{display:block;font-size:calc(var(--fb)*.95);line-height:1.5}
+.five{counter-reset:n;display:grid;gap:calc(var(--gap)*.5)}
+.five li{counter-increment:n;position:relative;padding-left:1.55em;font-size:calc(var(--fb)*1.06);line-height:1.45;letter-spacing:-.02em}
+.five li::before{content:counter(n);position:absolute;left:0;top:-.08em;font-family:var(--serif);font-weight:600;font-size:1.2em;line-height:1.35;color:var(--acc)}
+.five b{color:var(--acc)}
+.pen5{display:grid;gap:calc(var(--gap)*.25)}
+.pen5 li{font-family:var(--pen);font-size:calc(var(--fq)*1.25);line-height:1.2;border-bottom:calc(var(--k)*2.5) solid var(--ln);padding-bottom:.06em}
+.blank{display:grid;gap:calc(var(--gap)*.7)}
+.blank li{font-family:var(--serif);font-size:var(--fq);line-height:1.3;color:var(--acc);padding-bottom:calc(var(--fq)*.95);border-bottom:calc(var(--k)*3.5) solid var(--ln)}
+.sign{font-family:var(--serif);font-weight:600;font-size:var(--fb)}
+
+.deck .both.pc{display:block}
+.deck .both{--k:var(--u);--fh:calc(78*var(--u)*var(--z,1));--fb:calc(35*var(--u)*var(--z,1));--fs:calc(28*var(--u)*var(--z,1));--fq:calc(46*var(--u)*var(--z,1));--gap:calc(32*var(--u)*var(--z,1))}
+.deck .both .m{display:none}
+.deck .both .fig{position:absolute;top:0;height:100%;left:calc(-1*var(--side));width:calc(700*var(--u) + var(--side))}
+.deck .r .fig{left:auto;right:calc(-1*var(--side))}
+.deck .both .col{position:absolute;top:0;bottom:0;left:calc(780*var(--u));right:calc(70*var(--u));justify-content:center}
+.deck .r .col{left:calc(100*var(--u));right:calc(760*var(--u))}
+.deck .n .col{left:calc(130*var(--u));right:calc(130*var(--u))}
+.deck .yr{grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:calc(60*var(--u));row-gap:calc(22*var(--u)*var(--z,1))}
+.deck .yr::after{content:"";position:absolute;left:calc(50% + 30*var(--u) + var(--fb)*.24);top:calc(var(--fb)*.75);bottom:calc(var(--fb)*.75);width:calc(var(--k)*3);background:var(--ln)}
+.deck .s3 .both,.deck .s10 .both,.deck .s13 .both,.deck .s9 .both{--fb:calc(38*var(--u)*var(--z,1));--gap:calc(40*var(--u)*var(--z,1))}
+.deck .s2 .both{--fh:calc(68*var(--u)*var(--z,1))}
+.deck .s3 .both{--fb:calc(41*var(--u)*var(--z,1))}
+.deck .shops{grid-template-columns:repeat(20,1fr);gap:calc(var(--k)*20) calc(var(--k)*18)}
+.deck .bub{grid-template-columns:repeat(15,1fr);gap:calc(14*var(--u))}.deck .bub i{height:calc(62*var(--u))}
+.deck .s6 .both{--fh:calc(104*var(--u)*var(--z,1));--fb:calc(40*var(--u)*var(--z,1));--fq:calc(58*var(--u)*var(--z,1));--gap:calc(44*var(--u)*var(--z,1))}
+.deck .four{grid-template-columns:repeat(4,1fr);column-gap:calc(40*var(--u))}
+.deck .four::before{content:"";position:absolute;left:calc(-130*var(--u) - var(--side));width:100vw;height:calc(3.5*var(--u));background:var(--ln);margin-top:calc(var(--fq)*.79)}
+.deck .four b{margin-top:calc(22*var(--u))}.deck .four span{font-size:calc(32*var(--u)*var(--z,1));margin-top:.2em}
+.deck .goal{grid-template-columns:repeat(2,1fr)}.deck .goal span{margin-top:.4em}
+
+.phone .both.ph{display:flex;flex-direction:column;--k:var(--p);--fh:calc(80*var(--p)*var(--z,1));--fb:calc(45*var(--p)*var(--z,1));--fs:calc(39*var(--p)*var(--z,1));--fq:calc(57*var(--p)*var(--z,1));--gap:calc(34*var(--p)*var(--z,1))}
+.phone .both .d{display:none}
+.phone .both .fig{position:relative;flex:1 1 0;min-height:27cqh}
+.phone .both .fig::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg))}
+.phone .both .col{flex:0 0 auto;padding:calc(26*var(--p)) calc(64*var(--p)) calc(76*var(--p))}
+.phone .n .col{flex:1 0 auto;justify-content:center;padding-block:calc(70*var(--p));--gap:calc(48*var(--p)*var(--z,1))}
+.phone .shops{grid-template-columns:repeat(8,1fr)}
+.phone .four{gap:calc(34*var(--p))}
+.phone .four li{display:grid;grid-template-columns:calc(var(--fq)*2.1) 1fr;align-items:center}
+.phone .four li::before{grid-row:span 2}
+.phone .four::before{content:"";position:absolute}
+.phone .yr{row-gap:calc(24*var(--p)*var(--z,1))}.phone .s3 .both{--fb:calc(48*var(--p)*var(--z,1));--fh:calc(96*var(--p)*var(--z,1))}
+.phone .s6 .both{--fh:calc(116*var(--p)*var(--z,1));--fq:calc(64*var(--p)*var(--z,1));--fb:calc(49*var(--p)*var(--z,1))}
+.phone .goal{gap:calc(18*var(--p))}
+@container (min-aspect-ratio:59/100){.phone .both .fig{min-height:22cqh}}
+.s16{--op:47% 50%}.s12{--op:32% 50%}.s19{--op:45% 55%}.s25{--op:50% 78%}.s27{--op:52% 85%}.s2{--op:55% 80%}.s15{--op:50% 78%}.s7{--op:50% 55%}.s24{--op:50% 50%}
+#dots.lt i{background:#4a5f74;box-shadow:none}#dots.lt i.on{background:#c2571a}
+#num{color:#8fa0bd;font-variant-numeric:tabular-nums;padding:0 8px;white-space:nowrap}
+@media (max-width:1100px){.deck #motion,.deck #pdf{display:none}#bar .tab{padding:0 8px}}
+@media print{.deck .both .fig{left:0;width:700px}.deck .r .fig{left:auto;right:0}.s5 figure{left:0!important;width:610px!important}}
+
+/* 아래 막대 */
+#bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom,0px));padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;background:#080d1d;color:var(--mist);font-size:15px;z-index:20}
+#bar button{height:44px;min-width:44px;padding:0 12px;border-radius:4px;white-space:nowrap}
+#bar button:hover{background:#1c2947}
+#bar .tab{color:#8fa0bd;font-variant-numeric:tabular-nums}
+#bar .tab[aria-current=true]{color:var(--paper);box-shadow:inset 0 -3px 0 var(--line);border-radius:0}
+#bar .sp{flex:1}
+#script{position:fixed;left:0;right:0;bottom:var(--bar);z-index:19;background:#080d1df2;color:var(--paper);font-size:22px;line-height:1.7;padding:20px max(24px,calc(50vw - 520px)) 24px}
+
+/* ---------- 휴대폰 화면: 9:16 한 화면에 한 장, 위로 넘기기 ---------- */
+.deck .ph,.phone .pc{display:none}
+.phone{overflow:hidden}
+.phone #stage{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;background:var(--night)}
+.phone #stage::-webkit-scrollbar{display:none}
+.phone .s{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;container-type:size}
+.phone .s *{--p:min(calc(100cqw / 900), calc(100cqh / 1600))}
+.phone .ph{position:absolute;inset:0}
+.pbg{--H:max(100cqh,177.78cqw);position:absolute;left:50%;top:calc((100cqh - var(--H))*.809);height:var(--H);width:calc(var(--H)*.5625);transform:translateX(-50%)}
+.s5 .pbg{top:calc((100cqh - var(--H))*.42)}
+.s8 .pbg{top:calc((100cqh - var(--H))*.53)}
+.pbg img{width:100%;max-width:none;height:100%;object-fit:cover}
+.in{position:absolute;left:calc(64*var(--p));right:calc(64*var(--p))}
+.phone .eyebrow{font-size:calc(42*var(--p)*var(--z,1));font-weight:700;color:var(--line);line-height:1.4}
+.phone h1,.phone h2{letter-spacing:-.04em}
+
+.phone .s1 h1{font-size:calc(196*var(--p)*var(--z,1));line-height:1.16;margin-left:calc(-6*var(--p))}
+.phone .s1 .in{bottom:calc(19.1cqh + 74*var(--p))}
+.phone .s1 .sub{font-family:var(--serif);font-size:calc(54*var(--p)*var(--z,1));letter-spacing:-.03em;white-space:nowrap;line-height:1.4;margin-top:calc(34*var(--p));color:var(--mist)}
+.phone .s1 .sea{bottom:auto;top:calc(80.9cqh + 70*var(--p));display:flex;justify-content:space-between;align-items:baseline;font-size:calc(46*var(--p)*var(--z,1));color:var(--paper)}
+.phone .s1 .sea span{font-size:calc(41*var(--p)*var(--z,1));color:var(--mist)}
+.pline{position:absolute;left:0;top:80.72%;width:100%;height:.22%;background:linear-gradient(90deg,#ffdf9c,#f6b14a 65%,#f6b14a00);transform-origin:left}
+.phone.move .s1.on .pline{animation:draw 2.4s cubic-bezier(.3,.1,.2,1) both}
+
+.phone .s5 .pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c1a38f2 0,#0c1a38d9 15%,#0c1a3800 30%,#0c1a3800 44%,#0e1d3de6 56%,#0e1d3d 100%)}
+.phone .s5 .top{top:calc(84*var(--p))}
+.phone .s5 h2{white-space:nowrap;letter-spacing:-.05em;font-size:calc(72*var(--p)*var(--z,1));line-height:1.32;margin-top:calc(8*var(--p))}
+.phone .s5 .bot{bottom:calc(84*var(--p))}
+.phone .lead{font-size:calc(45*var(--p)*var(--z,1));line-height:1.5;color:var(--mist)}
+.phone blockquote{font-family:var(--serif);font-size:calc(59*var(--p)*var(--z,1));line-height:1.53;letter-spacing:-.03em;margin-top:calc(18*var(--p))}
+.phone .reply{font-size:calc(45*var(--p)*var(--z,1));line-height:1.55;color:var(--mist);margin-top:calc(32*var(--p))}
+
+.phone .s8 .pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f1828e6 0,#0f1828b3 26%,#0f182800 36%,#0f182800 69%,#141f30f2 77%,#141f30 100%)}
+.phone .s8 .top{top:calc(74*var(--p))}
+.phone .s8 h2{white-space:nowrap;font-size:calc(108*var(--p)*var(--z,1));line-height:1.2;margin-top:calc(4*var(--p));margin-left:calc(-10*var(--p))}
+.phone .say{font-size:calc(46*var(--p)*var(--z,1));line-height:1.5;margin-top:calc(18*var(--p))}
+.phone .s8 .pen{left:54%;top:45.3%;font-size:calc(158*var(--p)*var(--z,1));transform:rotate(-3deg)}
+.phone .steps{bottom:calc(58*var(--p));display:grid;row-gap:calc(15*var(--p))}
+.phone .steps::before{left:calc(80*var(--p));top:calc(20*var(--p));bottom:calc(20*var(--p));width:calc(4*var(--p));transform-origin:top}
+.phone .steps li{position:relative;display:grid;grid-template-columns:calc(160*var(--p)) 1fr;column-gap:calc(34*var(--p));align-items:center}
+.phone .steps svg{background:#141f30;border-radius:calc(6*var(--p))}
+.phone .steps b{font-size:calc(52*var(--p)*var(--z,1));line-height:1.25}
+.phone .steps span{font-size:calc(40*var(--p)*var(--z,1));line-height:1.4;color:var(--mist)}
+
+.phone .s26 .top{left:calc(44*var(--p));right:calc(44*var(--p));top:calc(48*var(--p));bottom:calc(150*var(--p));display:flex;flex-direction:column;gap:calc(20*var(--p))}
+.phone .s26 h2{font-size:calc(92*var(--p)*var(--z,1));line-height:1.2;letter-spacing:-.055em}
+.phone .hopes{flex:0 1 calc(1400*var(--p));min-height:0;display:grid;grid-auto-rows:minmax(min-content,1fr);gap:calc(18*var(--p))}
+.phone .hopes li{border-radius:calc(16*var(--p));padding:calc(8*var(--p)) calc(34*var(--p))}
+.phone .hopes em{font-size:calc(44*var(--p)*var(--z,1))}
+.phone .hopes p{font-size:calc(42*var(--p)*var(--z,1));margin-top:calc(8*var(--p))}
+.phone .hopes b{font-size:calc(80*var(--p)*var(--z,1))}
+.phone .hopes span{font-size:calc(39*var(--p)*var(--z,1))}
+.phone .s26 .close{left:calc(44*var(--p));right:calc(44*var(--p));bottom:calc(56*var(--p));font-family:var(--serif);font-weight:600;letter-spacing:-.04em;font-size:calc(46*var(--p)*var(--z,1));line-height:1.4;color:#fff;text-shadow:0 0 calc(24*var(--p)) #12385c,0 0 calc(8*var(--p)) #12385ccc}
+#dots{position:fixed;right:calc(7px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:18;display:none;gap:9px;flex-direction:column}
+.phone #dots{display:flex}
+#dots i{width:5px;height:5px;border-radius:3px;background:#fff;opacity:.45;box-shadow:0 0 3px #0008;transition:height .3s}
+#dots i.on{height:20px;opacity:1;background:var(--line)}
+.phone #bar .deckonly,.phone #script{display:none}
+/* 펼친 접는 폰·태블릿처럼 정사각에 가까운 세로 화면 */
+@container (min-aspect-ratio:59/100){
+  .phone .s5 .pbg{--H:min(177.78cqw,200cqh);top:calc(345*var(--p) - .325*var(--H))}
+  .phone .s8 .pbg{--H:min(177.78cqw,146cqh);top:calc(562*var(--p) - .36*var(--H))}
+  .phone .s5 .pbg,.phone .s8 .pbg{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+  .phone .s5 .pbg::after{background:linear-gradient(#0c1a38f2 0,#0c1a38d9 27%,#0c1a3800 33%,#0c1a3800 46%,#0e1d3d 53%)}
+  .phone .s8 .pbg::after{background:linear-gradient(#0f1828 0,#0f1828b3 30%,#0f182800 36%,#0f182800 69%,#141f30 73%)}
+  .phone .steps{grid-template-columns:repeat(3,1fr);column-gap:calc(26*var(--p))}
+  .phone .steps::before{left:calc(-64*var(--p));right:calc(-64*var(--p));top:calc(-18*var(--p));bottom:auto;width:auto;height:calc(4*var(--p))}
+  .phone .steps li{display:block}
+  .phone .steps svg{display:none}
+  .phone .steps b{font-size:calc(48*var(--p)*var(--z,1))}
+  .phone .steps span{font-size:calc(38*var(--p)*var(--z,1))}
+}
+.phone .s8{background:#141f30}.phone .s5{background:#0e1d3d}
+@media (max-width:700px){.phone #bar{display:none}}
+@media (min-width:701px){.phone #stage{bottom:var(--bar)}}
+@media (max-height:520px) and (orientation:landscape){
+  :root{--bar:0px}.deck #bar{display:none}
+  .deck .eyebrow,.deck .steps span,.deck .hopes span{font-size:calc(35*var(--u)*var(--z,1))}
+  .deck .s1 .by{font-size:calc(38*var(--u)*var(--z,1))}
+}
+@media (prefers-reduced-motion:reduce){.deck .s,.deck .s.on{transition:none}.move *,.move *::before{animation:none!important}}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  :root{--u:1px}.deck .s{--side:0px;width:1600px}.deck .bg{left:0;top:0;width:1600px;height:900px}.deck .horizon{left:0;width:1600px}
+  #bar,#script{display:none!important}
+  html,body{height:auto;overflow:visible}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  .deck #stage{position:static}
+  .deck .s{position:relative;left:0;top:0;transform:none;visibility:visible;opacity:1;break-after:page}
+  .deck .s:last-child{break-after:auto}
+}
+
+/* ---------- 한 장씩 넘기기: 쪽은 겹쳐 두고 옮긴다(스크롤 없음). 아래 띠 = 미는 방향·쪽수 ---------- */
+:root{--tip:34px}
+.phone #stage{overflow:hidden;scroll-snap-type:none;inset:0 0 calc(var(--tip) + env(safe-area-inset-bottom,0px)) 0;touch-action:pinch-zoom}
+.phone .s{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;transform:translate3d(0,calc((var(--j) - var(--i,0))*100% + var(--dy,0px)),0)}
+.phone .s.near{visibility:visible;transition:transform .42s cubic-bezier(.22,.7,.2,1),visibility 0s}
+.phone .drag .s.near{transition:none}
+.deck #stage{touch-action:pinch-zoom}
+#stage{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#tip{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tip) + env(safe-area-inset-bottom,0px));padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));z-index:17;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--tb,#0a1024);color:var(--tc,#e6ebf4);font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;transition:background .42s,color .42s}
+#tip b{display:flex;align-items:center;gap:7px}
+#tip svg{width:17px;height:17px;fill:none;stroke:var(--ta,#f0b65a);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#tip span{font-variant-numeric:tabular-nums;opacity:.85}
+.phone #tip{display:flex}
+.move #tip svg{animation:nudge 1.5s ease-in-out infinite}.deck.move #tip svg{animation-name:nudgex}
+@keyframes nudge{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+@keyframes nudgex{0%,100%{transform:translateX(3px)}50%{transform:translateX(-3px)}}
+@media (min-width:701px){.phone #stage{bottom:calc(var(--bar) + var(--tip))}.phone #tip{bottom:var(--bar);height:var(--tip);padding-bottom:0}}
+@media (max-height:520px) and (orientation:landscape){:root{--bar:26px;--tip:26px}.deck #tip{display:flex;font-size:13px}.phone #stage{bottom:var(--tip)}.phone #tip{bottom:0}.phone #bar{display:none}}
+@media (prefers-reduced-motion:reduce){.phone .s.near{transition:none}#tip svg{animation:none!important}}
+@media print{#tip{display:none!important}}
+</style></head><body>
+
+<main id="stage">
+<section class="s s1" data-n="1" data-c="0" aria-label="표지">
+  <div class="pc">
+  <img class="bg" src="a962f6a5a6.jpg" alt="해 뜨기 전 남쪽 바다. 수평선에 가는 빛 한 줄이 번진다.">
+  <div class="horizon"></div>
+  <div class="txt">
+    <h1>성찰이<br>희망을 품다</h1>
+    <p class="sub">60대 소년의 2026, 그리고 2027</p>
+  </div>
+  <p class="by">생각을 나누는 김정태</p>
+  </div>
+  <div class="ph">
+    <div class="pbg"><img src="5ed301f0b7.jpg" alt="해 뜨기 전 남쪽 바다. 수평선에 가는 빛 한 줄이 번진다."><div class="pline"></div></div>
+    <div class="in"><h1>성찰이<br>희망을<br>품다</h1><p class="sub">60대 소년의 2026, 그리고 2027</p></div>
+    <p class="in sea">생각을 나누는 김정태</p>
+  </div>
+</section>
+
+<section class="s g s2 c0 l" data-n="2" data-c="0" aria-label="세 가지 물음">
+<div class="pc ph both"><figure class="fig"><img src="707e606be1.jpg" alt="새벽 바다가 보이는 책상 위, 등불 아래 펼쳐진 빈 수첩" decoding="async"></figure><div class="col"><h2>한 해의 끝에서<br>나는 세 가지를 묻습니다</h2><ul class="ask"><li>무엇을 <b>배웠는가</b></li><li>무엇을 <b>경험했는가</b></li><li>주변과 무엇을 <b>나누었는가</b></li></ul><p class="lead">답은 쉽게 나오지 않지만,<br>질문을 품는 것만으로도 마음이<br>조금씩 제자리를 찾아갑니다.</p></div></div>
+</section>
+
+<section class="s g s3 c0 n" data-n="3" data-c="0" aria-label="열두 달, 열두 장면">
+<div class="pc ph both"><div class="col"><h2>열두 달, 열두 장면</h2><ul class="tl yr"><li><b>1월</b><span>예비대학, 새 제자들과 첫 만남</span></li><li><b>2월</b><span>입학식, 제자들의 새 출발</span></li><li><b>3월</b><span>예순을 넘겨 박사과정 입학</span></li><li><b>4월</b><span>원우회를 시작하다</span></li><li><b>5월</b><span>원우들과 첫 워크숍</span></li><li><b>6월</b><span>에세이집을 펴내다</span></li><li><b>7월</b><span>색소폰, 첫 합주 녹음</span></li><li><b>8월</b><span>청년들과 보낸 아홉 주 수료</span></li><li><b>9월</b><span>열일곱 제자의 졸업</span></li><li><b>10월</b><span>작은 공장의 기록을 묻다</span></li><li><b>11월</b><span>임관 40주년, 다시 만난 얼굴</span></li><li><b>12월</b><span>첫 등재논문이 실리다</span></li></ul></div></div>
+</section>
+
+<section class="s g s4 c1 r" data-n="4" data-c="1" aria-label="강의실에서 현장으로">
+<div class="pc ph both"><figure class="fig"><img src="b91edab4b0.jpg" alt="문이 열린 새벽 강의실, 길 끝에 불 켜진 작은 공장" decoding="async"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서 시작해<br>현장에서 자랐습니다</h2><ul class="tl "><li><b>1월</b><span>예비대학에서 처음 만나</span></li><li><b>2월</b><span>입학식, 다시 책상 앞으로</span></li><li><b>6~8월</b><span>청년들과 함께한 아홉 주</span></li><li><b>9월</b><span>세 학과 열일곱 명 졸업</span></li><li><b>12월</b><span>종강, 이제 배움은 현장에서</span></li></ul><div class="one"><small>2026년의 한 줄</small><p>가르침의 열매는 제자가 스스로 꺼낸 한&nbsp;줄의 다짐이다</p></div></div></div>
+</section>
+
+<section class="s s5" data-n="5" data-c="1" aria-label="제자의 편지">
+  <div class="pc">
+  <figure><img src="9462206076.jpg" alt="공장 입구에 서서 일하는 사람을 바라보는 스승과 학생들의 뒷모습 그림"></figure>
+  <div class="body">
+    <p class="eyebrow">1장 제자</p>
+    <h2>기계가 아니라<br>사람을 보고 돌아왔습니다</h2>
+    <p class="lead">협약기업 두 곳을 함께 다녀온 날 밤,<br>한 제자가 편지를 보내왔습니다.</p>
+    <blockquote>“저도 앞으로 어느 회사에 가든 맡은 일만 하는 사람이 아니라 <span class="ul">주인의식을 갖고 일하는 사람</span>이 되어야겠다고 생각했습니다.”</blockquote>
+    <p class="reply">가르침의 열매는 성적표가 아니라,<br>제자가 스스로 꺼낸 <span class="em">한 줄의 다짐</span>이었습니다.</p>
+  </div>
+  </div>
+  <div class="ph">
+    <div class="pbg"><img src="f65ef691ef.jpg" alt="공장 입구에 서서 일하는 사람을 바라보는 스승과 학생들의 뒷모습 그림"></div>
+    <div class="in top"><p class="eyebrow">1장 제자</p><h2>기계가 아니라<br>사람을 보고 돌아왔습니다</h2></div>
+    <div class="in bot"><p class="lead">현장을 다녀온 날 밤, 제자의 편지</p>
+      <blockquote>“저도 앞으로 어느 회사에 가든 맡은 일만 하는 사람이 아니라 <span class="ul">주인의식을 갖고 일하는 사람</span>이 되어야겠다고 생각했습니다.”</blockquote>
+      <p class="reply">가르침의 열매는 제자가 스스로 꺼낸<br><span class="em">한 줄의 다짐</span>이었습니다.</p></div>
+  </div>
+</section>
+
+<section class="s g s6 c1 n" data-n="6" data-c="1" aria-label="문자 열다섯 통">
+<div class="pc ph both"><div class="col"><p class="eyebrow">1장 제자</p><h2>문자 열다섯 통</h2><div class="bub" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="lead">면접을 하루 앞둔 저녁, 단체&nbsp;공지 한&nbsp;통이면 끝날 일을 열다섯&nbsp;통으로 따로 썼습니다.</p><p class="q">내 이름이 적힌 문자 한 통은,<br>누군가 <span class="ul">나를 기억하고 있다는<br>작은 증거</span>가 됩니다.</p></div></div>
+</section>
+
+<section class="s g s7 c1 l" data-n="7" data-c="1" aria-label="서로의 스승">
+<div class="pc ph both"><figure class="fig"><img src="b9accc9ab5.jpg" alt="등불 아래 색소폰과 바이올린, 비어 있는 악보대" decoding="async"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서는 스승,<br>악보 앞에서는 제자</h2><p class="lead">음악을 아는 제자에게 색소폰을 배웁니다. 서툰 음표가 조금씩 제자리를 찾는 모습에서, 단번에 이루어지는 것은 없다는 걸 다시 배웠습니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>6월 안에, 제자들의 일터로 찾아가기</p></div></div></div>
+</section>
+
+<section class="s s8" data-n="8" data-c="2" aria-label="사장님의 머릿속">
+  <div class="pc">
+  <div class="photo"><img src="12f5fd01c5.jpg" alt="작업대 위에 펼쳐진 낡은 수첩과 몽당연필"><span class="pen">오늘 128개</span></div>
+  <div class="txt">
+    <p class="eyebrow">2장 기업</p>
+    <h2>“그거 다<br>머릿속에 있어요”</h2>
+    <p class="say">사장님은 다 압니다.<br>다만 그 머릿속은<br>남에게 건네줄 수가 없습니다.</p>
+  </div>
+  <ul class="steps">
+    <li>
+      <svg viewBox="0 0 168 104" aria-hidden="true"><rect x="8" y="6" width="152" height="92" rx="4" fill="#e9e8e2"/><path d="M22 32H146M22 54H146M22 76H146" stroke="#9fb0c4" stroke-width="1.5"/><path d="M24 49c8-9 12 6 20-2s12 5 20-1 14 4 24-2 12 4 22-1" fill="none" stroke="#22304a" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <div><b>수첩 한 줄</b><span>오늘 몇 개를 깎았는지</span></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 168 104" aria-hidden="true"><g fill="none" stroke="#8fa3bf" stroke-width="1.5"><rect x="8" y="6" width="152" height="92"/><path d="M8 29H160M8 52H160M8 75H160M59 6V98M110 6V98"/></g><rect x="9" y="53" width="150" height="21" fill="#f0b65a"/><g fill="#c9d3e2"><path d="M20 15h26v5H20zM71 15h26v5H71zM122 15h26v5h-26zM20 38h22v5H20zM71 38h26v5H71zM122 38h14v5h-14zM20 84h22v5H20zM71 84h22v5H71zM122 84h18v5h-18z"/></g><g fill="#22304a"><path d="M20 61h22v5H20zM71 61h26v5H71zM122 61h16v5h-16z"/></g></svg>
+      <div><b>한 칸의 숫자</b><span>날짜, 수량, 멈춘 횟수로</span></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 168 104" aria-hidden="true"><path d="M10 6V96H162" fill="none" stroke="#8fa3bf" stroke-width="1.5"/><path d="M10 58H162" stroke="#f0b65a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M22 80L46 70L70 75L94 54L118 46L146 28" fill="none" stroke="#f2f3f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="146" cy="28" r="6" fill="#f0b65a"/></svg>
+      <div><b>공장의 기준면</b><span>어제보다 나아졌는지 보이게</span></div>
+    </li>
+  </ul>
+  </div>
+  <div class="ph">
+    <div class="pbg"><img src="b785a567da.jpg" alt="작업대 위에 펼쳐진 낡은 수첩과 몽당연필"><span class="pen">128개</span></div>
+    <div class="in top"><p class="eyebrow">2장 기업</p><h2>“그거 다<br>머릿속에 있어요”</h2><p class="say">사장님은 다 압니다. 다만 그 머릿속은<br>남에게 건네줄 수가 없습니다.</p></div>
+    <ul class="in steps">
+      <li><svg viewBox="0 0 168 104" aria-hidden="true"><rect x="8" y="6" width="152" height="92" rx="4" fill="#e9e8e2"/><path d="M22 32H146M22 54H146M22 76H146" stroke="#9fb0c4" stroke-width="1.5"/><path d="M24 49c8-9 12 6 20-2s12 5 20-1 14 4 24-2 12 4 22-1" fill="none" stroke="#22304a" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>수첩 한 줄</b><span>오늘 몇 개를 깎았는지</span></div></li>
+      <li><svg viewBox="0 0 168 104" aria-hidden="true"><g fill="none" stroke="#8fa3bf" stroke-width="1.5"><rect x="8" y="6" width="152" height="92"/><path d="M8 29H160M8 52H160M8 75H160M59 6V98M110 6V98"/></g><rect x="9" y="53" width="150" height="21" fill="#f0b65a"/><g fill="#c9d3e2"><path d="M20 15h26v5H20zM71 15h26v5H71zM122 15h26v5h-26zM20 38h22v5H20zM71 38h26v5H71zM122 38h14v5h-14zM20 84h22v5H20zM71 84h22v5H71zM122 84h18v5h-18z"/></g><g fill="#22304a"><path d="M20 61h22v5H20zM71 61h26v5H71zM122 61h16v5h-16z"/></g></svg><div><b>한 칸의 숫자</b><span>날짜, 수량, 멈춘 횟수로</span></div></li>
+      <li><svg viewBox="0 0 168 104" aria-hidden="true"><path d="M10 6V96H162" fill="none" stroke="#8fa3bf" stroke-width="1.5"/><path d="M10 58H162" stroke="#f0b65a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M22 80L46 70L70 75L94 54L118 46L146 28" fill="none" stroke="#f2f3f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="146" cy="28" r="6" fill="#f0b65a"/></svg><div><b>공장의 기준면</b><span>어제보다 나아졌는지 보이게</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s g s9 c2 n" data-n="9" data-c="2" aria-label="함께 고민한 마흔 곳">
+<div class="pc ph both"><div class="col"><p class="eyebrow">2장 기업</p><h2>2026년, 함께 고민한<br>마흔 곳</h2><div class="shops" aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg></div><p class="lead">소공인 컨설팅, 기술닥터, 청정공정, 제조AI&nbsp;스마트공장, 직접&nbsp;자문으로 만난 곳들입니다.</p><p class="q">좋은 컨설팅은<br><span class="ul">지난번 이야기를 기억하는 데서</span><br>시작합니다.</p></div></div>
+</section>
+
+<section class="s g s10 c2 n" data-n="10" data-c="2" aria-label="문제를 푸는 네 걸음">
+<div class="pc ph both"><div class="col"><p class="eyebrow">2장 기업</p><h2>문제를 푸는 네 걸음</h2><ol class="four"><li><b>초기 진단</b><span>대표님의 이야기를 먼저 듣습니다</span></li><li><b>정밀 진단</b><span>기록과 숫자로 새는 곳을 찾습니다</span></li><li><b>실행</b><span>내일 아침 고칠 한 가지를 정합니다</span></li><li><b>성과 확인</b><span>어제보다 나아졌는지 함께 잽니다</span></li></ol><p class="q">거창한 혁신 계획보다 <span class="ul">내일 아침<br class="m"> 고칠 한 가지</span>를<br class="d"> 정한 공장이<br class="m"> 더 멀리 갔습니다.</p></div></div>
+</section>
+
+<section class="s g s11 c2 r" data-n="11" data-c="2" aria-label="늘 든든한 길잡이">
+<div class="pc ph both"><figure class="fig"><img src="6598b064ec.jpg" alt="새벽 공단 골목, 불 켜진 작은 공장과 등불" decoding="async"></figure><div class="col"><p class="eyebrow">2장 기업</p><h2>청년들이 불러 준 이름,<br>늘 든든한 길잡이</h2><p class="lead">주문하면 쉽게 받을 감사패를, 청년 소공인들은 자기 손으로 만들어 왔습니다. 그 글귀를 새해에도 지켜야 할 약속으로 받았습니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>아쉬움이 남았던 회원사 방문,<br>다시 시작하기</p></div></div></div>
+</section>
+
+<section class="s g s12 c3 l" data-n="12" data-c="3" aria-label="다시 학생이 되다">
+<div class="pc ph both"><figure class="fig"><img src="88349144f0.jpg" alt="이른 아침 기차 창가 자리, 가방과 공책" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>예순을 넘겨<br>다시 학생이 되었습니다</h2><p class="lead">“그 나이에 박사학위 받아서<br>뭐 하시려고요?”</p><p class="q">기술이 기다려 주지<br class="m"> 않기 때문입니다.<br><span class="ul">배움을 멈추는 순간,<br>경험도 의미를 잃습니다.</span></p><div class="one"><small>2026년의 한 줄</small><p>함께 공부하고, 함께 성장하자</p></div></div></div>
+</section>
+
+<section class="s g s13 c3 n" data-n="13" data-c="3" aria-label="645쪽에서 653쪽까지">
+<div class="pc ph both"><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>645쪽에서<br class="m"> 653쪽까지</h2><p class="lead">작은 공장의 기록을 AI가 읽게 하는 법.<br>처음 쓴 등재논문이 12월 학회지에<br class="m"> 실렸습니다. 함께 공부한 원우들의<br class="m"> 논문까지<br class="d"> 나란히 다섯 편이었습니다.</p><div class="toc" aria-hidden="true"><i style="--w:72%"><u></u></i><i style="--w:58%"><u></u></i><i style="--w:81%" class=me><u></u></i><i style="--w:66%"><u></u></i><i style="--w:75%"><u></u></i></div><p class="q">혼자 받은 상장은 벽에 걸리지만,<br><span class="ul">함께 이름을 올린 목차는</span><br>서로에게 건네게 됩니다.</p></div></div>
+</section>
+
+<section class="s g s14 c3 r" data-n="14" data-c="3" aria-label="무한도전">
+<div class="pc ph both"><figure class="fig"><img src="c3cc27fa3d.jpg" alt="바닷가 능선길을 함께 걷는 사람들의 뒷모습, 한 사람이 손을 내민다" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>원우회장의 무한도전</h2><ul class="mu"><li><b>무</b>조건 도와주자</li><li><b>한</b>없이 도와주자</li><li><b>도</b>와 달라 말하기 전에 돕자</li><li><b>전</b>화하기 전에 먼저 돕자</li></ul><p class="lead">4월 원우회를 시작해 워크숍, 강릉, 전주, 제주까지 함께 다녔습니다. 내게 당연한 경험이 누군가에게는 몇 달을 아껴 주는 답이 되었습니다.</p></div></div>
+</section>
+
+<section class="s g s15 c3 l" data-n="15" data-c="3" aria-label="촛불을 하나씩">
+<div class="pc ph both"><figure class="fig"><img src="b2a496271e.jpg" alt="밤 창가의 긴 탁자 위에 한 줄로 켜진 촛불과 감싼 손" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>불을 끄고,<br>촛불을 하나씩</h2><p class="lead">낮에는 일터를 지키고, 밤에는 논문을 붙들었습니다. 그&nbsp;시간을 버티게 한 것은 결국 사람이었습니다.</p><p class="q"><span class="ul">소망은 작고 분명할수록</span><br>오래 갑니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>더 깊이 묻고, 더 정직하게 쓰고,<br>더 따뜻하게 이름 부르기</p></div></div></div>
+</section>
+
+<section class="s g s16 c4 r" data-n="16" data-c="4" aria-label="글로 붙잡은 시간">
+<div class="pc ph both"><figure class="fig"><img src="765f5a4d29.jpg" alt="에세이집 『60대 소년의 가슴 뛰는 날』" decoding="async"></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>흩어지는 시간을<br>글로 붙잡았습니다</h2><p class="lead">틈틈이 적어 온 생각 일흔 편이<br>한 권의 책이 되었습니다.</p><p class="q">나이가 들수록 처음의 설렘이<br>소중해서, 제목에<br><span class="ul">‘소년’</span>을 담았습니다.</p><div class="one"><small>2026년의 한 줄</small><p>생각은 나눌수록 줄어들지 않고 오히려 커진다</p></div></div></div>
+</section>
+
+<section class="s g s17 c4 l" data-n="17" data-c="4" aria-label="책이 불러 모은 사람들">
+<div class="pc ph both"><figure class="fig"><img src="89e89440d9.jpg" alt="소나무 숲에 둥글게 놓인 의자마다 책 한 권" decoding="async"></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>책이 사람을<br>불러 모았습니다</h2><p class="lead">7월에는 소나무 숲에서 고향 분들이, 9월에는 추석을 앞둔 월요일 저녁 기업 대표님 예순여&nbsp;분이 함께해 주셨습니다.</p><p class="q">강의는 제가 했지만,<br><span class="ul">그 시간을 채워 주신 건<br>여러분</span>이셨습니다.</p></div></div>
+</section>
+
+<section class="s g s18 c4 r" data-n="18" data-c="4" aria-label="AI라는 증폭기">
+<div class="pc ph both"><figure class="fig"><img src="5f27b0ac7b.jpg" alt="작은 나팔에서 퍼져 나가는 금빛 물결이 마을과 산을 덮는다" decoding="async"></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>AI, 내 삶의<br>새로운 증폭기</h2><p class="lead">고향 분들, 대학원 교수님, 기업 대표님, 일자리를 찾는 청년, 귀농·귀촌한&nbsp;분들. 다섯&nbsp;자리에서 생각을 나누었습니다.</p><p class="q">AI는 없던 능력을 만드는<br class="m"> 기술이<br class="d"> 아니라,<br class="m"> <span class="ul">이미 가진 능력을<br class="m"> 키워 주는<br class="d"> 증폭기</span>입니다.</p><p class="lead">가르치러 간 자리에서<br class="m"> 늘 제가 더 많이 배웠습니다.</p></div></div>
+</section>
+
+<section class="s g s19 c4 l" data-n="19" data-c="4" aria-label="40년을 이어 온 얼굴들">
+<div class="pc ph both"><figure class="fig"><img src="b392c96c20.jpg" alt="오래된 정비 공구함과 기름칠한 톱니바퀴" decoding="async"></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>40년을 이어 온<br>얼굴들</h2><p class="lead">임관 40주년에 동기들을 다시 만났습니다. 함께 시작한 기업인 모임도 열네 해째입니다.</p><p class="q">오래된 기계도<br>기름을 치고 조여 주면<br><span class="ul">다시 힘차게 돕니다.</span></p><div class="fill"><small>2027년에 채울 한 가지</small><p>글귀만 읽지 않고, 만든 손과 이름을 묻기</p></div></div></div>
+</section>
+
+<section class="s g s20 c5 r" data-n="20" data-c="5" aria-label="아흔셋의 제주">
+<div class="pc ph both"><figure class="fig"><img src="f3ac1126ff.jpg" alt="제주 바다가 보이는 창가, 찻잔과 편지가 놓인 작은 식탁" decoding="async"></figure><div class="col"><p class="eyebrow">5장 가족</p><h2>아흔셋의 제주</h2><p class="lead">장모님을 모시고, 계단 없는 길만 골라 천천히 걸은 사흘. 마지막 저녁, 아내가 편지를 읽기 시작했습니다.</p><p class="q">좋은 곳을 보여 드리려<br>떠난 길이었는데,<br>가장 아름다운 풍경은<br><span class="ul">그 작은 식탁 위에</span> 있었습니다.</p><div class="one"><small>2026년의 한 줄</small><p>그 언젠가는 기다려 주지 않는다</p></div></div></div>
+</section>
+
+<section class="s g s21 c5 l" data-n="21" data-c="5" aria-label="고향은 아버지를 닮았다">
+<div class="pc ph both"><figure class="fig"><img src="b025df4d80.jpg" alt="감나무가 있는 바닷가 고향 마을의 돌담길" decoding="async"></figure><div class="col"><p class="eyebrow">5장 가족</p><h2>고향은 아버지를<br>닮았습니다</h2><ul class="ask k"><li><b>기록</b> 생각을 쓰고, 삶을 적어라</li><li><b>정리</b> 버릴 것은 버려라</li><li><b>나눔</b> 이웃의 목소리가 되어 주어라</li></ul><p class="q">말없이 기다려 주고,<br>떠날 때는 <span class="ul">무언가를 손에<br>꼭 쥐여</span> 보냅니다.</p></div></div>
+</section>
+
+<section class="s g s22 c5 r" data-n="22" data-c="5" aria-label="아들에게 배우다">
+<div class="pc ph both"><figure class="fig"><img src="c48a375135.jpg" alt="아침 햇살 드는 창가, 책상 하나에 나란히 놓인 의자 둘" decoding="async"></figure><div class="col"><p class="eyebrow">5장 가족</p><h2>아들은<br>나의 AI 선생님</h2><p class="lead">요즘은 아들에게 AI를 배웁니다. 12월에는 그&nbsp;아들이 가족 앞에서 한 해와 꿈을 들려주었습니다.</p><p class="q">“<span class="ul">사람의 진심은<br class="m"> 언제나 통합니다.</span>”</p><div class="dream"><small>쉰이 되기 전에 이루고 싶다는 세 가지</small><ul class="ask k"><li>세계에서 인정받는 <b>연구자</b></li><li>기업이 어려울 때 <b>돕는 사람</b></li><li>직접 회사를 키우는 <b>기업가</b></li></ul></div><div class="fill"><small>2027년에 채울 한 가지</small><p>고맙다는 말, 미루지 않기</p></div></div></div>
+</section>
+
+<section class="s g s23 c6 n" data-n="23" data-c="6" aria-label="연초의 목표를 다시 펴다">
+<div class="pc ph both"><div class="col"><p class="eyebrow">6장 성장과 희망</p><h2>연초의 목표를<br class="m"> 다시 펴 보았습니다</h2><ul class="goal"><li><b>이룬 것</b><span>에세이집&nbsp;· 첫&nbsp;등재논문&nbsp;· AI&nbsp;강의록&nbsp;· 날마다&nbsp;AI&nbsp;공부&nbsp;· 메모하는&nbsp;습관</span></li><li><b>이어 가는 것</b><span>박사학위&nbsp;· 아침&nbsp;운동&nbsp;· 색소폰&nbsp;· 유튜브&nbsp;· 한&nbsp;시간&nbsp;공연</span></li></ul><p class="lead">적어 두었기에 돌아볼 수 있었습니다.<br class="m"> 아직 닿지 못한 것은<br class="m"> 새해로 이어 갑니다.</p><div class="one"><small>2026년의 한 줄</small><p>미래는 현재의 나를 통해서 만들어진다</p></div></div></div>
+</section>
+
+<section class="s g s24 c6 l" data-n="24" data-c="6" aria-label="나를 키운 다섯 가지 배움">
+<div class="pc ph both"><figure class="fig"><img src="c5b1d11bb7.jpg" alt="언덕 위 나무 한 그루, 땅속으로 깊고 넓게 뻗은 뿌리" decoding="async"></figure><div class="col"><p class="eyebrow">6장 성장과 희망</p><h2>나를 키운<br>다섯 가지 배움</h2><ul class="five"><li>배움을 지키는 힘은 재능이 아니라 <b>꾸준함</b></li><li>배운 것은 <b>쓰일 때</b> 비로소 내 것이 된다</li><li><b>모르는 것을 묻는 일</b>은 부끄럽지 않다</li><li><b>비운 자리</b>에 새로운 배움이 들어온다</li><li>높이 쌓은 것보다 <b>깊이</b> 스민 것이 오래 남는다</li></ul></div></div>
+</section>
+
+<section class="s g s25 c6 r" data-n="25" data-c="6" aria-label="아직 자랄 자리">
+<div class="pc ph both"><figure class="fig"><img src="1e9034c04e.jpg" alt="아침 들판에 나란히 돋은 새싹" decoding="async"></figure><div class="col"><p class="eyebrow">6장 성장과 희망</p><h2>모자람은<br>아직 자랄 자리입니다</h2><ul class="pen5"><li>제자들의 일터로 찾아가기</li><li>회원사 방문 다시 시작하기</li><li>더 깊이 묻고, 더 정직하게 쓰기</li><li>만든 손과 이름을 묻기</li><li>고맙다는 말, 미루지 않기</li></ul><p class="q">성찰의 끝에서 나는<br>후회가 아니라 <span class="ul">희망</span>을 만납니다.</p></div></div>
+</section>
+
+<section class="s s26" data-n="26" data-c="6" aria-label="2027년 네 가지 희망">
+  <div class="pc">
+  <img class="bg" src="bbee36916d.jpg" alt="첫 화면과 같은 바다에 해가 떠오른 아침">
+  <h2>2027년, 네 가지 희망</h2>
+  <ul class="hopes">
+    <li><em>제자들과 소기업 대표</em><p>일터로, 공장으로</p><b>먼저 찾아가겠습니다</b><span>도움이 되는 삶</span></li>
+    <li><em>박사과정 원우회</em><p>함께 묻고</p><b>함께 쓰겠습니다</b><span>함께 공부하고 성장하는 삶</span></li>
+    <li><em>GAMPX 최고경영자과정</em><p>AI 시대를 살아가는 법을</p><b>나누겠습니다</b><span>생각을 나누어 주변과 함께 자라는 삶</span></li>
+    <li><em>현장의 한 줄 기록</em><p>회사를 살리는</p><b>길을 찾겠습니다</b><span>새로운 것에 도전하며 나를 증폭시키는 삶</span></li>
+  </ul>
+  <p class="close">미래는 현재의 나를 통해서 만들어집니다.</p>
+  </div>
+  <div class="ph">
+    <div class="pbg"><img src="a9a44e18cd.jpg" alt="첫 화면과 같은 바다에 해가 떠오른 아침"></div>
+    <div class="in top"><h2>2027년, 네 가지 희망</h2>
+      <ul class="hopes">
+    <li><em>제자들과 소기업 대표</em><p>일터로, 공장으로</p><b>먼저 찾아가겠습니다</b><span>도움이 되는 삶</span></li>
+    <li><em>박사과정 원우회</em><p>함께 묻고</p><b>함께 쓰겠습니다</b><span>함께 공부하고 성장하는 삶</span></li>
+    <li><em>GAMPX 최고경영자과정</em><p>AI 시대를 살아가는 법을</p><b>나누겠습니다</b><span>생각을 나누어 주변과 함께 자라는 삶</span></li>
+    <li><em>현장의 한 줄 기록</em><p>회사를 살리는</p><b>길을 찾겠습니다</b><span>새로운 것에 도전하며 나를 증폭시키는 삶</span></li>
+  </ul></div>
+    <p class="in close">미래는 현재의 나를 통해서 만들어집니다.</p>
+  </div>
+</section>
+
+<section class="s g s27 c6 l" data-n="27" data-c="6" aria-label="당신의 첫 줄">
+<div class="pc ph both"><figure class="fig"><img src="f2bab38f52.jpg" alt="해 뜬 아침 바다 창가, 펼쳐진 빈 수첩과 연필" decoding="async"></figure><div class="col"><h2>당신의 2027년,<br>첫 줄은 무엇입니까</h2><ul class="blank"><li>1년 뒤의 나</li><li>3년 뒤의 나</li><li>10년 뒤의 나</li></ul><p class="lead">머릿속에 있는 것은 생각이고,<br>종이에 적힌 것이 목표입니다.<br>오늘, 세 줄만 적어 보시면 어떨까요.</p><p class="sign">생각을 나누는 김정태 드림</p></div></div>
+</section>
+</main>
+
+<div id="dots" aria-hidden="true"></div>
+<div id="tip"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><em style="font-style:normal"></em></b><span></span></div>
+
+<nav id="bar" aria-label="화면 이동">
+  <button id="prev" class="deckonly" aria-label="앞 화면">←</button>
+  <span id="tabs" style="display:flex"></span><span id="num"></span>
+  <button id="next" class="deckonly" aria-label="다음 화면">→</button>
+  <span class="sp"></span>
+  <button id="motion" class="deckonly" aria-pressed="true">움직임 끄기</button>
+  <button id="pdf" class="deckonly">PDF 저장</button>
+  <button id="full" class="deckonly">전체 화면</button>
+  <button id="mode">휴대폰 화면</button>
+</nav>
+<script>
+(function(){
+  var B=document.body,S=[].slice.call(document.querySelectorAll('.s')),i=0,forced=null,$=function(x){return document.getElementById(x)};
+  var T=$('stage'),N=['여는 화면','제자','기업','박사과정','사람과 책','가족','희망'],C=S.map(function(s){return +s.dataset.c}),F=N.map(function(_,c){return C.indexOf(c)});
+  var tabs=N.map(function(n,c){var b=document.createElement('button');b.className='tab';b.textContent=n;b.onclick=function(){go(F[c])};$('tabs').appendChild(b);return b});
+  var dots=N.map(function(){return $('dots').appendChild(document.createElement('i'))});
+  function mark(){var c=C[i];tabs.forEach(function(t,k){t.setAttribute('aria-current',k===c)});dots.forEach(function(d,k){d.className=k===c?'on':''});$('dots').className=c>4&&S[i].dataset.n!='26'?'lt':'';$('num').textContent=(i+1)+' / '+S.length;var n=S[i].querySelector('.note');if(n&&$('script'))$('script').textContent=n.textContent}
+  S.forEach(function(s,j){s.style.setProperty('--j',j)});
+  var tone=[['#0a1024','#e6ebf4','#f0b65a'],['#0e1d3d','#e6ebf4','#f0b65a'],['#1b2d48','#e6ebf4','#f0b65a'],['#1a3d72','#eef3fb','#ffc872'],['#5a2f47','#fbeaed','#ffc98a'],['#fbe4cf','#5f4335','#c2571a'],['#e2eff8','#35516b','#c2571a']],own={1:['#0d1423','#e6ebf4','#f0b65a'],8:['#141f30','#e6ebf4','#f0b65a'],26:['#3b688b','#fff','#ffd694']};
+  function tip(){var d=deck(),z=i===S.length-1,c=own[S[i].dataset.n]||tone[C[i]],e=$('tip');['--tb','--tc','--ta'].forEach(function(n,k){e.style.setProperty(n,c[k])});
+    e.querySelector('path').setAttribute('d',z?(d?'M9 4l8 8-8 8':'M4 9l8 8 8-8'):(d?'M15 4l-8 8 8 8':'M4 15l8-8 8 8'));
+    e.querySelector('em').textContent=z?(d?'오른쪽으로 밀면 앞 장':'아래로 밀면 앞 장'):(d?'왼쪽으로 밀거나 누르면 다음 장':'위로 밀거나 누르면 다음 장');e.querySelector('span').textContent=(i+1)+' / '+S.length}
+  function go(k){i=Math.max(0,Math.min(S.length-1,k));T.style.setProperty('--i',i);T.style.setProperty('--dy','0px');T.scrollTop=0;S.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('near',Math.abs(j-i)<2)});mark();tip()}
+  function deck(){return B.classList.contains('deck')}
+  function mode(){var d=forced||(innerWidth/innerHeight>1.25?'deck':'phone');if(B.classList.contains(d))return;B.classList.remove('deck','phone');B.classList.add(d);$('mode').textContent=d==='deck'?'휴대폰 화면':'발표 화면';T.scrollTop=0;if(S[i].classList.contains('on'))tip()}
+  $('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+  $('mode').onclick=function(){forced=deck()?'phone':'deck';mode();fit()};
+  function box(e){var g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()}
+  function over(s,ph){var R=s.getBoundingClientRect(),m=R.width*.02,bad=false,q=s.querySelector(ph?'.ph':'.pc'),P=[];
+    var G=s.classList.contains('g'),y=G?R.height*(ph?.016:.03):2;q.querySelectorAll('h1,h2,p,b,em,small,.g li,span:not(.pen),blockquote').forEach(function(e){var c=box(e),l=e.closest('.hopes li'),b=l&&l.getBoundingClientRect(),k=l&&parseFloat(getComputedStyle(l).paddingRight)-1;if(!c.width)return;if(c.right>R.right-m||c.bottom>R.bottom-y||c.top<R.top+y||(l&&(c.right>b.right-k||c.bottom>b.bottom-3||c.top<b.top+3)))bad=true});
+    if(G){var u=q.querySelector('.col').lastElementChild.getBoundingClientRect(),v=q.querySelector('h2');if(u.bottom>R.bottom-y)bad=true;if(box(v).right>q.querySelector('.col').getBoundingClientRect().right-(ph?R.width*.05:0))bad=true}
+    if(G);else if(ph)P=[].map.call(q.querySelectorAll('.in'),function(e){var r=e.getBoundingClientRect(),u=e.querySelector('.hopes');return{t:r.top,b:u?u.getBoundingClientRect().bottom:r.bottom}});
+    else{var h=q.querySelector('.hopes'),c=q.querySelector('.close');if(h&&c)P=[{t:0,b:h.getBoundingClientRect().bottom},{t:c.getBoundingClientRect().top,b:1e9}];h=q.querySelector('.steps');c=q.querySelector('.txt');if(h&&c)P=[{t:0,b:c.getBoundingClientRect().bottom},{t:h.getBoundingClientRect().top,b:1e9}]}
+    for(var k=1;k<P.length;k++)if(P[k-1].b>P[k].t-4)bad=true;return bad}
+  function fit(){var z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1,ph=!deck();S.forEach(function(s){for(var f=1;f>.5;f-=.03){s.style.setProperty('--z',(z*f).toFixed(3));if(!over(s,ph))break}})}
+  $('motion').onclick=function(){var on=B.classList.toggle('move');this.textContent=on?'움직임 끄기':'움직임 켜기';this.setAttribute('aria-pressed',on)};
+  function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){})}
+  $('full').onclick=full;if(!document.fullscreenEnabled)$('full').hidden=true;
+  $('pdf').onclick=function(){print()};if(window.self!==window.top)$('pdf').hidden=true;
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;
+    if(k===' '&&e.target.tagName==='BUTTON')return;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();go(i+1)}else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(i-1)}
+    else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F'||k==='ㄹ')full()});
+  /* 손가락·마우스: 폰은 위아래(옆으로 밀어도 됨), 발표 화면은 옆으로. 짧게 누르면 다음 장, 위쪽(발표는 왼쪽) 1/4 을 누르면 앞 장 */
+  var p0=null,busy=0,vv=window.visualViewport;function zoomed(){return vv&&vv.scale>1.05}
+  T.addEventListener('pointerdown',function(e){if(!e.isPrimary){p0=null;T.classList.remove('drag');T.style.setProperty('--dy','0px');return}if(e.button||zoomed())return;p0={x:e.clientX,y:e.clientY,t:e.timeStamp,m:false};try{T.setPointerCapture(e.pointerId)}catch(_){}});
+  T.addEventListener('pointermove',function(e){if(!p0||!e.isPrimary)return;var x=e.clientX-p0.x,y=e.clientY-p0.y;if(Math.abs(x)>10||Math.abs(y)>10)p0.m=true;if(p0.m&&!deck()&&Math.abs(y)>=Math.abs(x)){var end=(y>0&&!i)||(y<0&&i===S.length-1);T.classList.add('drag');T.style.setProperty('--dy',(end?y*.25:y)+'px')}});
+  T.addEventListener('pointerup',function(e){if(!p0||!e.isPrimary)return;var x=e.clientX-p0.x,y=e.clientY-p0.y,q=p0,R=T.getBoundingClientRect(),side=Math.abs(x)>Math.abs(y),v=side?x:y,fast=Math.abs(v)/Math.max(1,e.timeStamp-q.t)>.35;p0=null;T.classList.remove('drag');
+    if(e.timeStamp-busy<180){go(i);return}
+    if(!q.m){busy=e.timeStamp;var a=deck()?(e.clientX-R.left)/R.width:(e.clientY-R.top)/R.height;go(i+(a<.25?-1:1));return}
+    if(deck()&&!side){go(i);return}
+    if(Math.abs(v)>(fast?24:(side?R.width:R.height)*.14)){busy=e.timeStamp;go(i+(v<0?1:-1))}else go(i)});
+  T.addEventListener('pointercancel',function(){p0=null;T.classList.remove('drag');go(i)});
+  T.addEventListener('dragstart',function(e){e.preventDefault()});
+  var w0=0;T.addEventListener('wheel',function(e){if(e.ctrlKey)return;e.preventDefault();if(e.timeStamp-w0<600||Math.abs(e.deltaY)+Math.abs(e.deltaX)<12)return;w0=e.timeStamp;go(i+((Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)>0?1:-1))},{passive:false});
+  addEventListener('resize',function(){mode();fit();T.scrollTop=0});
+  (function(){var e=document.createElement('div');e.style.cssText='position:absolute;visibility:hidden;font-size:100px;line-height:1;white-space:nowrap';e.textContent='가';B.appendChild(e);var h=e.offsetHeight;e.remove();if(h>102)document.documentElement.style.setProperty('--z',Math.max(.6,100/h))})();
+  B.classList.add('move');mode();go(0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+</body></html>
