@@ -2,10 +2,10 @@
 <meta name="claude:search" content="지난 한 해를 돌아보고 새해 희망을 나누는 HTML 슬라이드 27장. 새벽 바다에서 시작해 제자, 기업, 박사과정, 사람과 책, 가족, 성장 여섯 장을 지나 아침 바다로 밝아진다. 휴대폰에서는 위로 밀어 한 장씩, 컴퓨터에서는 화살표로 넘겨 본다. 한 해 성찰, 연말 회고, 신년 계획 발표 자료.">
 <meta name="robots" content="noindex,nofollow">
 <style>
-@font-face{font-family:"SH Serif";font-weight:400 700;font-display:block;src:url(593e48772e.woff2) format("woff2")}
-@font-face{font-family:"SH Sans";font-weight:400;font-display:block;src:url(780b6754b9.woff2) format("woff2")}
-@font-face{font-family:"SH Sans";font-weight:700;font-display:block;src:url(9bd53d2f5b.woff2) format("woff2")}
-@font-face{font-family:"SH Pen";font-weight:400;font-display:block;src:url(a51927be83.woff2) format("woff2")}
+@font-face{font-family:"SH Serif";font-weight:400 700;font-display:block;src:url(969f4bb311.woff2) format("woff2")}
+@font-face{font-family:"SH Sans";font-weight:400;font-display:block;src:url(cce056b8b4.woff2) format("woff2")}
+@font-face{font-family:"SH Sans";font-weight:700;font-display:block;src:url(9d72409fab.woff2) format("woff2")}
+@font-face{font-family:"SH Pen";font-weight:400;font-display:block;src:url(7796f3af8c.woff2) format("woff2")}
 /* 배치: 한 줄(수평선)이 모든 화면을 지나간다. 발표 = 16:9 한 장씩, 휴대폰 = 9:16 한 화면에 한 장씩 */
 :root{
   color-scheme:dark;
@@ -217,6 +217,10 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 @keyframes swap{0%,36%{opacity:0}46%,90%{opacity:1}100%{opacity:0}}
 @container (max-aspect-ratio:57/100){.phone .s17 .duo{display:grid;grid-template-rows:1fr 1fr;gap:calc(8*var(--p))}.phone .s17 .duo img{position:static;min-height:0;opacity:1!important;animation:none!important}}
 .phone .pair{display:grid;grid-template:minmax(0,1fr)/1fr 1fr;gap:calc(8*var(--p))}.phone .pair img{min-width:0}
+.vp{position:absolute;z-index:2;left:50%;top:80%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 20px 10px 14px;background:#f2a03d;color:#0d1a2e;font:700 18px/1 inherit;font-family:inherit;white-space:nowrap;pointer-events:none;box-shadow:0 2px 14px #0008}
+.vp::after{content:"영상 보기"}.vp svg{width:26px;height:26px;fill:currentColor}.vp .st{display:none}
+.vp.run{left:12px;top:12px;transform:none;padding:7px 12px 7px 8px;font-size:14px;background:#0d1a2ecc;color:#fff;box-shadow:none}.vp.run::after{content:"멈춤"}.vp.run svg{width:18px;height:18px}.vp.run .go{display:none}.vp.run .st{display:inline}
+.vp:focus-visible{outline:3px solid #fff;outline-offset:3px}@media print{.vp{display:none}}
 .yr img{display:block;object-fit:cover;border-radius:calc(var(--k)*8);background:#1b2d48}
 .yr::before,.yr::after,.yr li::before{display:none!important}
 .phone .s3 .col{padding-inline:max(calc(42*var(--p)),4cqw)}
@@ -387,7 +391,7 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s3 c0 n" data-n="3" data-c="0" aria-label="열두 달, 열두 장면">
-<div class="pc ph both"><div class="col"><h2>열두 달, 열두 장면</h2><ul class="tl yr"><li><img src="e9aa3d4064.jpg" alt="예비대학에 모인 새 제자들"><b>1월</b><span>예비대학, 새 제자들과 첫 만남</span></li><li><img src="354af828df.jpg" alt="하늘 아래 학교 운동장과 건물"><b>2월</b><span>입학식, 제자들의 새 출발</span></li><li><img src="02b42f7f06.jpg" alt="박사과정 개강 기념사진"><b>3월</b><span>예순을 넘겨 박사과정 입학</span></li><li><img src="0ed67e6230.jpg" alt="강의실에 모인 원우들"><b>4월</b><span>원우회를 시작하다</span></li><li><img src="b4e769f3c8.jpg" alt="워크숍 현수막 아래 선 원우들"><b>5월</b><span>원우들과 첫 워크숍</span></li><li><img src="3f8fcfa52e.jpg" alt="에세이집"><b>6월</b><span>에세이집을 펴내다</span></li><li><img src="ed177afee8.jpg" alt="색소폰을 부는 모습"><b>7월</b><span>색소폰, 첫 합주 녹음</span></li><li><img src="d95c047a96.jpg" alt="수료한 청년들과 함께"><b>8월</b><span>청년들과 보낸 아홉 주 수료</span></li><li><img src="8f52856f0c.jpg" alt="졸업장을 든 제자들"><b>9월</b><span>열일곱 제자의 졸업</span></li><li><img src="ec21eaf699.jpg" alt="공장을 둘러보는 모습"><b>10월</b><span>작은 공장의 기록을 묻다</span></li><li><img src="41e7f89409.jpg" alt="임관 40주년 케이크"><b>11월</b><span>임관 40주년, 다시 만난 얼굴</span></li><li><img src="d095462fec.jpg" alt="논문이 실린 학회지 차례"><b>12월</b><span>첫 등재논문이 실리다</span></li></ul></div></div>
+<div class="pc ph both"><div class="col"><h2>열두 달, 열두 장면</h2><ul class="tl yr"><li><img src="e9aa3d4064.jpg" alt="예비대학에 모인 새 제자들"><b>1월</b><span>예비대학, 새 제자들과 첫 만남</span></li><li><img src="354af828df.jpg" alt="하늘 아래 학교 운동장과 건물"><b>2월</b><span>입학식, 제자들의 새 출발</span></li><li><img src="02b42f7f06.jpg" alt="박사과정 개강 기념사진"><b>3월</b><span>예순을 넘겨 박사과정 입학</span></li><li><img src="0ed67e6230.jpg" alt="강의실에 모인 원우들"><b>4월</b><span>원우회를 시작하다</span></li><li><img src="b4e769f3c8.jpg" alt="워크숍 현수막 아래 선 원우들"><b>5월</b><span>원우들과 첫 워크숍</span></li><li><img src="3f8fcfa52e.jpg" alt="에세이집"><b>6월</b><span>에세이집을 펴내다</span></li><li><img src="27cf50337d.jpg" alt="색소폰과 바이올린을 든 스승과 제자"><b>7월</b><span>색소폰, 첫 합주 녹음</span></li><li><img src="d95c047a96.jpg" alt="수료한 청년들과 함께"><b>8월</b><span>청년들과 보낸 아홉 주 수료</span></li><li><img src="8f52856f0c.jpg" alt="졸업장을 든 제자들"><b>9월</b><span>열일곱 제자의 졸업</span></li><li><img src="ec21eaf699.jpg" alt="공장을 둘러보는 모습"><b>10월</b><span>작은 공장의 기록을 묻다</span></li><li><img src="41e7f89409.jpg" alt="임관 40주년 케이크"><b>11월</b><span>임관 40주년, 다시 만난 얼굴</span></li><li><img src="d095462fec.jpg" alt="논문이 실린 학회지 차례"><b>12월</b><span>첫 등재논문이 실리다</span></li></ul></div></div>
 </section>
 
 <section class="s g s4 c1 r" data-n="4" data-c="1" aria-label="강의실에서 현장으로">
@@ -419,7 +423,7 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s7 c1 l" data-n="7" data-c="1" aria-label="서로의 스승">
-<div class="pc ph both"><figure class="fig duo" style="--rows:43fr 57fr"><img class="d" src="9b76552839.jpg" alt="색소폰과 바이올린을 들고 나란히 선 스승과 제자" decoding="async"><img class="m" src="6b76193ba6.jpg" alt="색소폰과 바이올린을 들고 나란히 선 스승과 제자" decoding="async" style="object-position:50% 0%"><img data-z src="dd1dac08dc.jpg" alt="학교 앞에서 함께 웃는 스승과 제자" decoding="async"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서는 스승,<br>악보 앞에서는 제자</h2><p class="lead">음악을 아는 제자에게 색소폰을 배웁니다. 서툰 음표가 조금씩 제자리를 찾는 모습에서, 단번에 이루어지는 것은 없다는 걸 다시 배웠습니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>6월 안에, 제자들의 일터로 찾아가기</p></div></div></div>
+<div class="pc ph both"><figure class="fig"><img class="d" src="58af279635.jpg" alt="가슴 뛰는 J&amp;C. 색소폰을 든 스승과 바이올린을 든 제자" decoding="async" style="object-position:50% 20%"><img class="m" src="e5d160e628.jpg" alt="색소폰과 바이올린을 들고 나란히 선 스승과 제자" decoding="async" style="object-position:50% 0%"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서는 스승,<br>악보 앞에서는 제자</h2><p class="lead">음악을 아는 제자에게 색소폰을 배웁니다. 서툰 음표가 조금씩 제자리를 찾는 모습에서, 단번에 이루어지는 것은 없다는 걸 다시 배웠습니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>6월 안에, 제자들의 일터로 찾아가기</p></div></div></div>
 </section>
 
 <section class="s s8" data-n="8" data-c="2" aria-label="사장님의 머릿속">
@@ -493,7 +497,7 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s18 c4 r" data-n="18" data-c="4" aria-label="AI라는 증폭기">
-<div class="pc ph both"><figure class="fig"><video muted loop playsinline disablepictureinpicture preload="auto" poster="0c1dcf3754.jpg" src="3d387bb263.mp4" aria-label="화면 앞에서 손짓하며 AI를 강의하는 영상"></video></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>AI, 내 삶의<br>새로운 증폭기</h2><p class="lead">고향 분들, 대학원 교수님, 기업 대표님, 일자리를 찾는 청년, 귀농·귀촌한&nbsp;분들. 다섯&nbsp;자리에서 생각을 나누었습니다.</p><p class="q">AI는 없던 능력을 만드는<br class="m"> 기술이<br class="d"> 아니라,<br class="m"> <span class="ul">이미 가진 능력을<br class="m"> 키워 주는<br class="d"> 증폭기</span>입니다.</p><p class="lead">가르치러 간 자리에서<br class="m"> 늘 제가 더 많이 배웠습니다.</p></div></div>
+<div class="pc ph both"><figure class="fig"><video muted loop playsinline disablepictureinpicture preload="auto" poster="0c1dcf3754.jpg" src="3d387bb263.mp4" aria-label="화면 앞에서 손짓하며 AI를 강의하는 영상"></video><button class="vp" aria-label="강의 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5l11 7-11 7z"/><path class="st" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>AI, 내 삶의<br>새로운 증폭기</h2><p class="lead">고향 분들, 대학원 교수님, 기업 대표님, 일자리를 찾는 청년, 귀농·귀촌한&nbsp;분들. 다섯&nbsp;자리에서 생각을 나누었습니다.</p><p class="q">AI는 없던 능력을 만드는<br class="m"> 기술이<br class="d"> 아니라,<br class="m"> <span class="ul">이미 가진 능력을<br class="m"> 키워 주는<br class="d"> 증폭기</span>입니다.</p><p class="lead">가르치러 간 자리에서<br class="m"> 늘 제가 더 많이 배웠습니다.</p></div></div>
 </section>
 
 <section class="s g s19 c4 l" data-n="19" data-c="4" aria-label="40년을 이어 온 얼굴들">
@@ -509,7 +513,7 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s22 c5 r" data-n="22" data-c="5" aria-label="아들에게 배우다">
-<div class="pc ph both"><figure class="fig"><img class="d" src="1b65152af9.jpg" alt="제주 바닷가에서 어깨를 맞댄 아버지와 아들" decoding="async"><img class="m" src="604eae3ac3.jpg" alt="나란히 앉아 웃는 아버지와 아들" decoding="async" style="object-position:40% 30%"></figure><div class="col"><p class="eyebrow">5장 가족</p><h2>아들은<br>나의 AI 선생님</h2><p class="lead">요즘은 아들에게 AI를 배웁니다. 12월에는 그&nbsp;아들이 가족 앞에서 한 해와 꿈을 들려주었습니다.</p><p class="q">“<span class="ul">사람의 진심은<br class="m"> 언제나 통합니다.</span>”</p><div class="dream"><small>쉰이 되기 전에 이루고 싶다는 세 가지</small><ul class="ask k"><li>세계에서 인정받는 <b>연구자</b></li><li>기업이 어려울 때 <b>돕는 사람</b></li><li>직접 회사를 키우는 <b>기업가</b></li></ul></div><div class="fill"><small>2027년에 채울 한 가지</small><p>고맙다는 말, 미루지 않기</p></div></div></div>
+<div class="pc ph both"><figure class="fig"><img class="d" src="68514c7d0a.jpg" alt="우리는 누군가를 도우며 행복을 찾는다. 노을 지는 물가를 나란히 걷는 아버지와 아들" decoding="async" style="object-position:50% 30%"><img class="m" src="47c49d2ded.jpg" alt="노을 지는 물가를 나란히 걸으며 마주 보는 아버지와 아들" decoding="async" style="object-position:50% 8%"></figure><div class="col"><p class="eyebrow">5장 가족</p><h2>아들은<br>나의 AI 선생님</h2><p class="lead">요즘은 아들에게 AI를 배웁니다. 12월에는 그&nbsp;아들이 가족 앞에서 한 해와 꿈을 들려주었습니다.</p><p class="q">“<span class="ul">사람의 진심은<br class="m"> 언제나 통합니다.</span>”</p><div class="dream"><small>쉰이 되기 전에 이루고 싶다는 세 가지</small><ul class="ask k"><li>세계에서 인정받는 <b>연구자</b></li><li>기업이 어려울 때 <b>돕는 사람</b></li><li>직접 회사를 키우는 <b>기업가</b></li></ul></div><div class="fill"><small>2027년에 채울 한 가지</small><p>고맙다는 말, 미루지 않기</p></div></div></div>
 </section>
 
 <section class="s g s23 c6 r" data-n="23" data-c="6" aria-label="연초의 목표를 다시 펴다">
@@ -581,6 +585,9 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
   var vd=document.querySelector('video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(vd&&/^data:/.test(vd.src))try{var d0=vd.src,bs=atob(d0.split(',')[1]),u8=new Uint8Array(bs.length);for(var q=0;q<bs.length;q++)u8[q]=bs.charCodeAt(q);vd.onerror=function(){vd.onerror=null;vd.src=d0;film()};vd.src=URL.createObjectURL(new Blob([u8],{type:'video/mp4'}))}catch(_){}
   function film(){if(!vd)return;if(vd.closest('.s').classList.contains('on')&&B.classList.contains('move')&&!calm){var p=vd.play();if(p)p.catch(function(){})}else vd.pause()}
+  /* 영상을 누르면 재생·멈춤(다음 장으로 안 넘어감). 저절로 돌지 못하는 휴대폰에서는 재생 단추를 눌러 본다 */
+  function tap(){if(vd.paused){var p=vd.play();if(p)p.catch(function(){})}else vd.pause()}
+  if(vd){var vb=vd.parentNode.querySelector('.vp'),vs=function(){vb.classList.toggle('run',!vd.paused);vb.setAttribute('aria-label',vd.paused?'강의 영상 재생':'강의 영상 멈춤')};vd.addEventListener('play',vs);vd.addEventListener('pause',vs);vb.onclick=tap}
   function deck(){return B.classList.contains('deck')}
   function mode(){var d=forced||(innerWidth/innerHeight>1.25?'deck':'phone');if(B.classList.contains(d))return;B.classList.remove('deck','phone');B.classList.add(d);$('mode').textContent=d==='deck'?'휴대폰 화면':'발표 화면';T.scrollTop=0;if(S[i].classList.contains('on'))tip()}
   $('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
@@ -607,7 +614,7 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
   T.addEventListener('pointermove',function(e){if(!p0||!e.isPrimary)return;var x=e.clientX-p0.x,y=e.clientY-p0.y;if(Math.abs(x)>10||Math.abs(y)>10)p0.m=true;if(p0.m&&!deck()&&Math.abs(y)>=Math.abs(x)){var end=(y>0&&!i)||(y<0&&i===S.length-1);T.classList.add('drag');T.style.setProperty('--dy',(end?y*.25:y)+'px')}});
   T.addEventListener('pointerup',function(e){if(!p0||!e.isPrimary)return;var x=e.clientX-p0.x,y=e.clientY-p0.y,q=p0,R=T.getBoundingClientRect(),side=Math.abs(x)>Math.abs(y),v=side?x:y,fast=Math.abs(v)/Math.max(1,e.timeStamp-q.t)>.35;p0=null;T.classList.remove('drag');
     if(e.timeStamp-busy<180){go(i);return}
-    if(!q.m){busy=e.timeStamp;var a=deck()?(e.clientX-R.left)/R.width:(e.clientY-R.top)/R.height;go(i+(a<.25?-1:1));return}
+    if(!q.m){busy=e.timeStamp;var a=deck()?(e.clientX-R.left)/R.width:(e.clientY-R.top)/R.height;if(vd&&S[i].contains(vd)){var w=vd.getBoundingClientRect();if(e.clientX>w.left&&e.clientX<w.right&&e.clientY>w.top&&e.clientY<w.bottom){tap();return}}go(i+(a<.25?-1:1));return}
     if(deck()&&!side){go(i);return}
     if(Math.abs(v)>(fast?24:(side?R.width:R.height)*.14)){busy=e.timeStamp;go(i+(v<0?1:-1))}else go(i)});
   T.addEventListener('pointercancel',function(){p0=null;T.classList.remove('drag');go(i)});
