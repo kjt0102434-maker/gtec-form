@@ -2,10 +2,10 @@
 <meta name="claude:search" content="지난 한 해를 돌아보고 새해 희망을 나누는 HTML 슬라이드 27장. 새벽 바다에서 시작해 제자, 기업, 박사과정, 사람과 책, 가족, 성장 여섯 장을 지나 아침 바다로 밝아진다. 휴대폰에서는 위로 밀어 한 장씩, 컴퓨터에서는 화살표로 넘겨 본다. 한 해 성찰, 연말 회고, 신년 계획 발표 자료.">
 <meta name="robots" content="noindex,nofollow">
 <style>
-@font-face{font-family:"SH Serif";font-weight:400 700;font-display:block;src:url(969f4bb311.woff2) format("woff2")}
-@font-face{font-family:"SH Sans";font-weight:400;font-display:block;src:url(cce056b8b4.woff2) format("woff2")}
-@font-face{font-family:"SH Sans";font-weight:700;font-display:block;src:url(9d72409fab.woff2) format("woff2")}
-@font-face{font-family:"SH Pen";font-weight:400;font-display:block;src:url(7796f3af8c.woff2) format("woff2")}
+@font-face{font-family:"SH Serif";font-weight:400 700;font-display:block;src:url(a4c3e7d38c.woff2) format("woff2")}
+@font-face{font-family:"SH Sans";font-weight:400;font-display:block;src:url(6247d4a486.woff2) format("woff2")}
+@font-face{font-family:"SH Sans";font-weight:700;font-display:block;src:url(968a02fda2.woff2) format("woff2")}
+@font-face{font-family:"SH Pen";font-weight:400;font-display:block;src:url(6f795973b9.woff2) format("woff2")}
 /* 배치: 한 줄(수평선)이 모든 화면을 지나간다. 발표 = 16:9 한 장씩, 휴대폰 = 9:16 한 화면에 한 장씩 */
 :root{
   color-scheme:dark;
@@ -232,10 +232,59 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 .deck .yr li{display:block;padding:0;line-height:1.35}.deck .yr img{width:100%;height:calc(214*var(--u));margin-bottom:calc(10*var(--u))}
 .deck .yr b{display:block}.deck .yr span{display:block;text-wrap:balance;letter-spacing:-.04em}
 .deck .s3 .col{left:calc(90*var(--u))!important;right:calc(90*var(--u))!important}.deck .s3 .both{--fb:calc(34*var(--u)*var(--z,1));--gap:calc(26*var(--u)*var(--z,1))}
-.deck .s10 .four{grid-template-columns:1fr;gap:calc(20*var(--u)*var(--z,1))}.deck .s10 .four::before{display:none}
-.deck .s10 .four li{display:grid;grid-template-columns:calc(var(--fq)*2.1) 1fr;align-items:center}.deck .s10 .four li::before{grid-row:span 2}.deck .s10 .four b,.deck .s10 .four span{margin-top:0}
-.deck .s23 .goal{grid-template-columns:1fr}.deck .s23 .both h2 .m{display:inline}.deck :is(.s10,.s13) .both .d{display:none}
-.s2{--op:66% 50%}.s10{--op:72% 40%}.s13{--op:14% 20%}.s18{--op:50% 22%}.s20{--op:40% 50%}.s21{--op:50% 42%}.s22{--op:50% 40%}.s23{--op:50% 12%}.s24{--op:49% 60%}.s25{--op:50% 92%}
+.s8 .both .col :is(h2,.lead){margin:0}
+.mos{display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:calc(var(--k)*5);background:var(--bg)}.mos img{min-width:0;min-height:0}
+.deck .s9 .both{--fh:calc(72*var(--u)*var(--z,1))}.deck .s6 .both{--fh:calc(100*var(--u)*var(--z,1))}
+.phone .s9 .fig::after{display:none}.phone .s9 .both .col{padding-top:calc(44*var(--p))}.phone .s9 .both .fig{min-height:40cqh}.phone .s6 .both .fig{min-height:36cqh}
+.stp{display:grid;gap:calc(var(--gap)*.62)}
+.stp li{display:grid;grid-template-columns:calc(var(--fb)*4.9) 1fr;column-gap:calc(var(--fb)*.75);align-items:center}
+.stp img{grid-row:span 2;width:100%;height:calc(var(--fb)*3.15);object-fit:cover;border-radius:calc(var(--k)*8);display:block}
+.stp b{font-family:var(--serif);font-weight:600;font-size:calc(var(--fq)*.92);line-height:1.3;align-self:end}.stp span{font-size:var(--fb);line-height:1.4;color:var(--sub);align-self:start;letter-spacing:-.03em}
+.four img{display:block;width:100%;object-fit:cover;border-radius:calc(var(--k)*10)}
+.deck .s10 .four{column-gap:calc(28*var(--u))}.deck .s10 .four::before{display:none}
+.deck .s10 .four img{height:calc(300*var(--u)*var(--z,1))}.deck .s10 .four li::before{position:absolute;left:calc(14*var(--u));top:calc(14*var(--u))}
+.deck .s10 .four span{font-size:calc(31*var(--u)*var(--z,1));letter-spacing:-.03em}.deck .s10 .both{--gap:calc(34*var(--u)*var(--z,1))}
+.phone .s10 .four{gap:calc(22*var(--p))}.phone .s10 .four li{grid-template-columns:calc(312*var(--p)) 1fr;column-gap:calc(30*var(--p))}
+.phone .s10 .four img{grid-row:span 2;height:calc(212*var(--p)*var(--z,1))}.phone .s10 .four li::before{position:absolute;left:calc(10*var(--p));top:calc(10*var(--p));font-size:calc(var(--fq)*.72)}
+.phone .s10 .four b{align-self:end}.phone .s10 .four span{align-self:start;letter-spacing:-.03em}.phone .s10 .both{--gap:calc(38*var(--p)*var(--z,1))}
+.s10 .four li:nth-child(1) img{object-position:60% 30%}.s10 .four li:nth-child(4) img{object-position:50% 28%}
+.deck .s23 .goal{grid-template-columns:1fr}.deck .s23 .both h2 .m{display:inline}.deck .s13 .both .d{display:none}
+
+/* ---------- 26쪽 네 가지 희망 ---------- */
+.g.hp{background:#0b1630;color:#fff}.deck .s26.hp h2{position:static;font-size:calc(72*var(--u)*var(--z,1))}.hp .both{--bg:#0b1630;--fg:#fff;color:#fff;background:#0b1630}.hp4{list-style:none;margin:0;padding:0}
+.hp4 :is(small,b,em){display:block}.hp4 small{font-weight:600;letter-spacing:-.04em;line-height:1.35}.hp4 b{font-weight:700;letter-spacing:-.045em;line-height:1.32}
+.hp4 em{font-family:var(--serif);font-style:normal;font-weight:700;letter-spacing:-.06em;line-height:1.1;white-space:nowrap}
+.hp .end{font-family:var(--serif);font-weight:600;letter-spacing:-.03em;line-height:1.35}
+.deck .hp .both .col{left:0;right:0;justify-content:flex-start;--gap:0px}.deck .hp h2{margin-left:calc(90*var(--u))}.deck .hp .end{margin-left:calc(90*var(--u));font-size:calc(40*var(--u)*var(--z,1))}
+.phone .hp .both .col{flex:1 1 auto;padding:calc(56*var(--p)) 0;--gap:0px;min-height:0}
+.phone .hp h2{padding-left:calc(50*var(--p));font-size:calc(88*var(--p)*var(--z,1))!important}.phone .hp .end{padding-inline:calc(50*var(--p));font-size:calc(45*var(--p)*var(--z,1))}
+.move .on .hp4 li{animation:rise .7s both}.move .on .hp4 li:nth-child(2){animation-delay:.2s}.move .on .hp4 li:nth-child(3){animation-delay:.4s}.move .on .hp4 li:nth-child(4){animation-delay:.6s}
+/* 1·2안 사진 넷 */
+.hI li{position:relative;overflow:hidden}.hI li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hI li::after{content:"";position:absolute;inset:0}.hI li>div{position:absolute;z-index:1;text-shadow:0 1px 12px #000a}.hI em{color:#ffd68f}
+.deck .hI .col{padding-block:calc(38*var(--u)) calc(34*var(--u));gap:calc(26*var(--u))!important}
+.deck .hI .hp4{flex:1 1 0!important;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(6*var(--u));margin-inline:calc(-1*var(--side))}
+.deck .hI li::after{background:linear-gradient(#0b163000 22%,#0b1630e0 62%,#0b1630f7)}.deck .hI li>div{left:calc(28*var(--u));right:calc(8*var(--u));bottom:calc(16*var(--u))}.deck .hI li:first-child>div{left:max(calc(64*var(--u)),60px)}.deck .hI small{min-height:2.7em}.deck .hA li img{height:66%}.deck .hA li::after{background:linear-gradient(#0b163000 22%,#0b1630c0 50%,#0b1630 66%)}
+.deck .hI em{font-size:calc(96*var(--u)*var(--z,1))}.deck .hB em{font-size:calc(66*var(--u)*var(--z,1))}.deck .hI b{font-size:calc(39*var(--u)*var(--z,1));margin-top:.35em}.deck .hI small{font-size:calc(28*var(--u)*var(--z,1));margin-top:.5em;color:#dbe3f5}
+.phone .hI .col.col{justify-content:flex-start;gap:calc(26*var(--p))!important}.phone .hI .hp4{flex:1 1 0!important;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:calc(6*var(--p))}
+.phone .hI li::after{background:linear-gradient(#0b163000,#0b1630eb 78%)}.phone .hI li>div{left:calc(50*var(--p));right:calc(20*var(--p));bottom:calc(18*var(--p))}
+.phone .hI em{font-size:calc(112*var(--p)*var(--z,1))}.phone .hB em{font-size:calc(98*var(--p)*var(--z,1))}.phone .hI b{font-size:calc(52*var(--p)*var(--z,1))}.phone .hI small{font-size:calc(40*var(--p)*var(--z,1));color:#dbe3f5}
+.hA li:nth-child(1) img{object-position:45% 42%}.hA li:nth-child(2) img{object-position:35% 30%}.hA li:nth-child(3) img{object-position:62% 62%}.hA li:nth-child(4) img{object-position:50% 45%}
+.hB li:nth-child(1) img{object-position:70% 22%}.hB li:nth-child(2) img{object-position:72% 75%}.hB li:nth-child(3) img{object-position:50% 26%}.hB li:nth-child(4) img{object-position:60% 16%}
+.phone .hA li:nth-child(1) img{object-position:45% 60%}.deck .hA li:nth-child(1) img{object-position:60% 0}.deck .hA li:nth-child(3) img{object-position:60% 0}.deck .hA li:nth-child(4) img{object-position:50% 0}
+/* 2안 폰: 글은 왼쪽, 얼굴은 오른쪽 */
+.phone .hB li img{left:38%;width:62%}.phone .hB li::after{background:linear-gradient(90deg,#0b1630 38%,#0b163099 62%,#0b163000 88%)}.phone .hB li>div{bottom:auto;top:50%;transform:translateY(-50%)}
+.phone .hI em{margin-bottom:.1em}
+.phone .hB li:nth-child(1) img{object-position:60% 18%}.phone .hB li:nth-child(2) img{object-position:88% 72%}.phone .hB li:nth-child(3) img{object-position:50% 24%}.phone .hB li:nth-child(4) img{object-position:50% 12%}
+/* 3안 곁·길·글·꿈 */
+.hC li{--c:#1d3a7a;background:var(--c);display:flex;align-items:center}.hC li:nth-child(2){--c:#6b2f6e}.hC li:nth-child(3){--c:#b93f29}.hC li:nth-child(4){--c:#f5a93b;color:#2a1508}.hC li>div{display:flex;align-items:center}.hC em{flex:none;line-height:1}
+.hC .t{display:flex;flex-direction:column-reverse}
+.deck .hC .col{padding-block:calc(34*var(--u)) calc(30*var(--u));gap:calc(22*var(--u))!important}
+.deck .hC .hp4{flex:1 1 0!important;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));margin-inline:calc(-1*var(--side))}
+.deck .hC li{padding-left:calc(90*var(--u) + var(--side))}.deck .hC li:nth-child(1){margin-right:24%}.deck .hC li:nth-child(2){margin-right:16%}.deck .hC li:nth-child(3){margin-right:8%}
+.deck .hC em{font-size:calc(128*var(--u)*var(--z,1));width:1.35em}.deck .hC small{font-size:calc(32*var(--u)*var(--z,1))}.deck .hC b{font-size:calc(60*var(--u)*var(--z,1))}
+.phone .hC .col.col{justify-content:flex-start;gap:calc(28*var(--p))!important}.phone .hC .hp4{flex:1 1 0!important;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr))}
+.phone .hC li{padding-inline:calc(44*var(--p)) calc(16*var(--p))}.phone .hC em{font-size:calc(226*var(--p)*var(--z,1));width:1.14em}.phone .hC small{font-size:calc(37*var(--p)*var(--z,1));margin-bottom:.25em;letter-spacing:-.06em}.phone .hC b{font-size:calc(58*var(--p)*var(--z,1))}
+.s2{--op:66% 50%}.s8{--op:40% 15%}.s13{--op:14% 20%}.s18{--op:50% 22%}.s20{--op:40% 50%}.s21{--op:50% 42%}.s22{--op:50% 40%}.s23{--op:50% 12%}.s24{--op:49% 60%}.s25{--op:50% 92%}
 /* 아래 막대 */
 #bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bar) + env(safe-area-inset-bottom,0px));padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;background:#080d1d;color:var(--mist);font-size:15px;z-index:20}
 #bar button{height:44px;min-width:44px;padding:0 12px;border-radius:4px;white-space:nowrap}
@@ -391,11 +440,11 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s3 c0 n" data-n="3" data-c="0" aria-label="열두 달, 열두 장면">
-<div class="pc ph both"><div class="col"><h2>열두 달, 열두 장면</h2><ul class="tl yr"><li><img src="e9aa3d4064.jpg" alt="예비대학에 모인 새 제자들"><b>1월</b><span>예비대학, 새 제자들과 첫 만남</span></li><li><img src="354af828df.jpg" alt="하늘 아래 학교 운동장과 건물"><b>2월</b><span>입학식, 제자들의 새 출발</span></li><li><img src="02b42f7f06.jpg" alt="박사과정 개강 기념사진"><b>3월</b><span>예순을 넘겨 박사과정 입학</span></li><li><img src="0ed67e6230.jpg" alt="강의실에 모인 원우들"><b>4월</b><span>원우회를 시작하다</span></li><li><img src="b4e769f3c8.jpg" alt="워크숍 현수막 아래 선 원우들"><b>5월</b><span>원우들과 첫 워크숍</span></li><li><img src="3f8fcfa52e.jpg" alt="에세이집"><b>6월</b><span>에세이집을 펴내다</span></li><li><img src="27cf50337d.jpg" alt="색소폰과 바이올린을 든 스승과 제자"><b>7월</b><span>색소폰, 첫 합주 녹음</span></li><li><img src="d95c047a96.jpg" alt="수료한 청년들과 함께"><b>8월</b><span>청년들과 보낸 아홉 주 수료</span></li><li><img src="8f52856f0c.jpg" alt="졸업장을 든 제자들"><b>9월</b><span>열일곱 제자의 졸업</span></li><li><img src="ec21eaf699.jpg" alt="공장을 둘러보는 모습"><b>10월</b><span>작은 공장의 기록을 묻다</span></li><li><img src="41e7f89409.jpg" alt="임관 40주년 케이크"><b>11월</b><span>임관 40주년, 다시 만난 얼굴</span></li><li><img src="d095462fec.jpg" alt="논문이 실린 학회지 차례"><b>12월</b><span>첫 등재논문이 실리다</span></li></ul></div></div>
+<div class="pc ph both"><div class="col"><h2>열두 달, 열두 장면</h2><ul class="tl yr"><li><img src="277f4d9bc1.jpg" alt="예비대학에 모인 새 제자들"><b>1월</b><span>예비대학, 새 제자들과 첫 만남</span></li><li><img src="35eeda138e.jpg" alt="하늘 아래 학교 운동장과 건물"><b>2월</b><span>입학식, 제자들의 새 출발</span></li><li><img src="2ac42355f7.jpg" alt="박사과정 개강 기념사진"><b>3월</b><span>AI 스마트팩토리 융합공학과 박사과정 입학</span></li><li><img src="0ed67e6230.jpg" alt="강의실에 모인 원우들"><b>4월</b><span>원우회를 시작하다</span></li><li><img src="36853ad047.jpg" alt="워크숍 현수막 아래 선 원우들"><b>5월</b><span>원우들과 첫 워크숍</span></li><li><img src="3f8fcfa52e.jpg" alt="에세이집"><b>6월</b><span>에세이집을 펴내다</span></li><li><img src="27cf50337d.jpg" alt="색소폰과 바이올린을 든 스승과 제자"><b>7월</b><span>색소폰, 첫 합주 녹음</span></li><li><img src="d95c047a96.jpg" alt="수료한 청년들과 함께"><b>8월</b><span>청년들과 보낸 아홉 주 수료</span></li><li><img src="ac640e6fef.jpg" alt="졸업장을 든 제자들"><b>9월</b><span>열일곱 제자의 졸업</span></li><li><img src="ec21eaf699.jpg" alt="공장을 둘러보는 모습"><b>10월</b><span>작은 공장의 기록을 묻다</span></li><li><img src="41e7f89409.jpg" alt="임관 40주년 케이크"><b>11월</b><span>임관 40주년, 다시 만난 얼굴</span></li><li><img src="d095462fec.jpg" alt="논문이 실린 학회지 차례"><b>12월</b><span>첫 등재논문이 실리다</span></li></ul></div></div>
 </section>
 
 <section class="s g s4 c1 r" data-n="4" data-c="1" aria-label="강의실에서 현장으로">
-<div class="pc ph both"><figure class="fig duo"><img src="279cf8b4ce.jpg" alt="강의실에서 청년들에게 강의하는 모습" decoding="async"><img data-z src="fe3543e8c2.jpg" alt="학사모를 쓴 제자들이 앉아 있는 졸업식장" decoding="async"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서 시작해<br>현장에서 자랐습니다</h2><ul class="tl "><li><b>1월</b><span>예비대학에서 처음 만나</span></li><li><b>2월</b><span>입학식, 다시 책상 앞으로</span></li><li><b>6~8월</b><span>청년들과 함께한 아홉 주</span></li><li><b>9월</b><span>세 학과 열일곱 명 졸업</span></li><li><b>12월</b><span>종강, 이제 배움은 현장에서</span></li></ul><div class="one"><small>2026년의 한 줄</small><p>가르침의 열매는 제자가 스스로 꺼낸 한&nbsp;줄의 다짐이다</p></div></div></div>
+<div class="pc ph both"><figure class="fig duo"><img src="6c9d926678.jpg" alt="강의실에서 청년들에게 강의하는 모습" decoding="async"><img data-z src="370925dc97.jpg" alt="학사모를 쓴 제자들이 앉아 있는 졸업식장" decoding="async"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서 시작해<br>현장에서 자랐습니다</h2><ul class="tl "><li><b>1월</b><span>예비대학에서 처음 만나</span></li><li><b>2월</b><span>입학식, 다시 책상 앞으로</span></li><li><b>6~8월</b><span>청년들과 함께한 아홉 주</span></li><li><b>9월</b><span>세 학과 열일곱 명 졸업</span></li><li><b>12월</b><span>종강, 이제 배움은 현장에서</span></li></ul><div class="one"><small>2026년의 한 줄</small><p>가르침의 열매는 제자가 스스로 꺼낸 한&nbsp;줄의 다짐이다</p></div></div></div>
 </section>
 
 <section class="s s5" data-n="5" data-c="1" aria-label="제자의 편지">
@@ -418,54 +467,24 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
   </div>
 </section>
 
-<section class="s g s6 c1 n" data-n="6" data-c="1" aria-label="문자 열다섯 통">
-<div class="pc ph both"><div class="col"><p class="eyebrow">1장 제자</p><h2>문자 열다섯 통</h2><div class="bub" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="lead">면접을 하루 앞둔 저녁, 단체&nbsp;공지 한&nbsp;통이면 끝날 일을 열다섯&nbsp;통으로 따로 썼습니다.</p><p class="q">내 이름이 적힌 문자 한 통은,<br>누군가 <span class="ul">나를 기억하고 있다는<br>작은 증거</span>가 됩니다.</p></div></div>
+<section class="s g s6 c1 l" data-n="6" data-c="1" aria-label="문자 열다섯 통">
+<div class="pc ph both"><figure class="fig"><img class="d" src="66f3788e08.jpg" alt="저녁 책상에서 휴대폰으로 ○○ 학생에게 면접 일정 문자를 쓰는 손" decoding="async" style="object-position:50% 40%"><img class="m" src="2699d9a8d7.jpg" alt="저녁 책상에서 휴대폰으로 ○○ 학생에게 면접 일정 문자를 쓰는 손" decoding="async" style="object-position:50% 22%"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>문자 열다섯 통</h2><p class="lead">면접을 하루 앞둔 저녁, 단체&nbsp;공지 한&nbsp;통이면 끝날 일을 열다섯&nbsp;통으로 따로 썼습니다.</p><p class="q">내 이름이 적힌 문자 한 통은,<br>누군가 <span class="ul">나를 기억하고 있다는<br>작은 증거</span>가 됩니다.</p></div></div>
 </section>
 
 <section class="s g s7 c1 l" data-n="7" data-c="1" aria-label="서로의 스승">
 <div class="pc ph both"><figure class="fig"><img class="d" src="58af279635.jpg" alt="가슴 뛰는 J&amp;C. 색소폰을 든 스승과 바이올린을 든 제자" decoding="async" style="object-position:50% 20%"><img class="m" src="e5d160e628.jpg" alt="색소폰과 바이올린을 들고 나란히 선 스승과 제자" decoding="async" style="object-position:50% 0%"></figure><div class="col"><p class="eyebrow">1장 제자</p><h2>강의실에서는 스승,<br>악보 앞에서는 제자</h2><p class="lead">음악을 아는 제자에게 색소폰을 배웁니다. 서툰 음표가 조금씩 제자리를 찾는 모습에서, 단번에 이루어지는 것은 없다는 걸 다시 배웠습니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>6월 안에, 제자들의 일터로 찾아가기</p></div></div></div>
 </section>
 
-<section class="s s8" data-n="8" data-c="2" aria-label="사장님의 머릿속">
-  <div class="pc">
-  <div class="photo"><img src="12f5fd01c5.jpg" alt="작업대 위에 펼쳐진 낡은 수첩과 몽당연필"><span class="pen">오늘 128개</span></div>
-  <div class="txt">
-    <p class="eyebrow">2장 기업</p>
-    <h2>“그거 다<br>머릿속에 있어요”</h2>
-    <p class="say">사장님은 다 압니다.<br>다만 그 머릿속은<br>남에게 건네줄 수가 없습니다.</p>
-  </div>
-  <ul class="steps">
-    <li>
-      <svg viewBox="0 0 168 104" aria-hidden="true"><rect x="8" y="6" width="152" height="92" rx="4" fill="#e9e8e2"/><path d="M22 32H146M22 54H146M22 76H146" stroke="#9fb0c4" stroke-width="1.5"/><path d="M24 49c8-9 12 6 20-2s12 5 20-1 14 4 24-2 12 4 22-1" fill="none" stroke="#22304a" stroke-width="3.2" stroke-linecap="round"/></svg>
-      <div><b>수첩 한 줄</b><span>오늘 몇 개를 깎았는지</span></div>
-    </li>
-    <li>
-      <svg viewBox="0 0 168 104" aria-hidden="true"><g fill="none" stroke="#8fa3bf" stroke-width="1.5"><rect x="8" y="6" width="152" height="92"/><path d="M8 29H160M8 52H160M8 75H160M59 6V98M110 6V98"/></g><rect x="9" y="53" width="150" height="21" fill="#f0b65a"/><g fill="#c9d3e2"><path d="M20 15h26v5H20zM71 15h26v5H71zM122 15h26v5h-26zM20 38h22v5H20zM71 38h26v5H71zM122 38h14v5h-14zM20 84h22v5H20zM71 84h22v5H71zM122 84h18v5h-18z"/></g><g fill="#22304a"><path d="M20 61h22v5H20zM71 61h26v5H71zM122 61h16v5h-16z"/></g></svg>
-      <div><b>한 칸의 숫자</b><span>날짜, 수량, 멈춘 횟수로</span></div>
-    </li>
-    <li>
-      <svg viewBox="0 0 168 104" aria-hidden="true"><path d="M10 6V96H162" fill="none" stroke="#8fa3bf" stroke-width="1.5"/><path d="M10 58H162" stroke="#f0b65a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M22 80L46 70L70 75L94 54L118 46L146 28" fill="none" stroke="#f2f3f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="146" cy="28" r="6" fill="#f0b65a"/></svg>
-      <div><b>공장의 기준면</b><span>어제보다 나아졌는지 보이게</span></div>
-    </li>
-  </ul>
-  </div>
-  <div class="ph">
-    <div class="pbg"><img src="b785a567da.jpg" alt="작업대 위에 펼쳐진 낡은 수첩과 몽당연필"><span class="pen">128개</span></div>
-    <div class="in top"><p class="eyebrow">2장 기업</p><h2>“그거 다<br>머릿속에 있어요”</h2><p class="say">사장님은 다 압니다. 다만 그 머릿속은<br>남에게 건네줄 수가 없습니다.</p></div>
-    <ul class="in steps">
-      <li><svg viewBox="0 0 168 104" aria-hidden="true"><rect x="8" y="6" width="152" height="92" rx="4" fill="#e9e8e2"/><path d="M22 32H146M22 54H146M22 76H146" stroke="#9fb0c4" stroke-width="1.5"/><path d="M24 49c8-9 12 6 20-2s12 5 20-1 14 4 24-2 12 4 22-1" fill="none" stroke="#22304a" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>수첩 한 줄</b><span>오늘 몇 개를 깎았는지</span></div></li>
-      <li><svg viewBox="0 0 168 104" aria-hidden="true"><g fill="none" stroke="#8fa3bf" stroke-width="1.5"><rect x="8" y="6" width="152" height="92"/><path d="M8 29H160M8 52H160M8 75H160M59 6V98M110 6V98"/></g><rect x="9" y="53" width="150" height="21" fill="#f0b65a"/><g fill="#c9d3e2"><path d="M20 15h26v5H20zM71 15h26v5H71zM122 15h26v5h-26zM20 38h22v5H20zM71 38h26v5H71zM122 38h14v5h-14zM20 84h22v5H20zM71 84h22v5H71zM122 84h18v5h-18z"/></g><g fill="#22304a"><path d="M20 61h22v5H20zM71 61h26v5H71zM122 61h16v5h-16z"/></g></svg><div><b>한 칸의 숫자</b><span>날짜, 수량, 멈춘 횟수로</span></div></li>
-      <li><svg viewBox="0 0 168 104" aria-hidden="true"><path d="M10 6V96H162" fill="none" stroke="#8fa3bf" stroke-width="1.5"/><path d="M10 58H162" stroke="#f0b65a" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M22 80L46 70L70 75L94 54L118 46L146 28" fill="none" stroke="#f2f3f0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="146" cy="28" r="6" fill="#f0b65a"/></svg><div><b>공장의 기준면</b><span>어제보다 나아졌는지 보이게</span></div></li>
-    </ul>
-  </div>
+<section class="s g s8 c2 r" data-n="8" data-c="2" aria-label="그거 다 머릿속에 있어요">
+<div class="pc ph both"><figure class="fig"><img src="861ff3c68c.jpg" alt="돌아가는 기계 앞에서 사장님의 이야기를 듣는 모습" decoding="async"></figure><div class="col"><p class="eyebrow">2장 기업</p><h2>“그거 다<br>머릿속에 있어요”</h2><p class="lead">사장님은 다 압니다. 다만 그 머릿속은 남에게 건네줄 수가 없습니다.</p><ul class="stp"><li><img src="b405a7a2cf.jpg" alt="공책에 손으로 적는 모습"><b>수첩 한 줄</b><span>오늘 몇 개를 깎았는지</span></li><li><img src="406aa0d859.jpg" alt="칸마다 표를 꽂아 둔 공장 현황판"><b>한 칸의 숫자</b><span>날짜, 수량, 멈춘 횟수로</span></li><li><img src="7915296d00.jpg" alt="가공 기계의 화면과 단추"><b>공장의 기준면</b><span>어제보다 나아졌는지 보이게</span></li></ul></div></div>
 </section>
 
-<section class="s g s9 c2 n" data-n="9" data-c="2" aria-label="함께 고민한 마흔 곳">
-<div class="pc ph both"><div class="col"><p class="eyebrow">2장 기업</p><h2>2026년, 함께 고민한<br>마흔 곳</h2><div class="shops" aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg><svg viewBox="0 0 40 34"><path d="M3 14L20 3L37 14V32H3Z"/><rect class="lamp" x="13" y="18" width="14" height="14"/></svg></div><p class="lead">소공인 컨설팅, 기술닥터, 청정공정, 제조AI&nbsp;스마트공장, 직접&nbsp;자문으로 만난 곳들입니다.</p><p class="q">좋은 컨설팅은<br><span class="ul">지난번 이야기를 기억하는 데서</span><br>시작합니다.</p></div></div>
+<section class="s g s9 c2 l" data-n="9" data-c="2" aria-label="함께 고민한 마흔 곳">
+<div class="pc ph both"><figure class="fig mos" role="img" aria-label="함께 고민한 기업 스무 곳의 작업장과 설비, 제품 사진"><img src="f63b94ad31.jpg" alt="" decoding="async"><img src="15d8b7fd41.jpg" alt="" decoding="async"><img src="fbfa637f20.jpg" alt="" decoding="async"><img src="292a8a7e77.jpg" alt="" decoding="async"><img src="c75959d175.jpg" alt="" decoding="async"><img src="e5056f1de4.jpg" alt="" decoding="async"><img src="3d943b1d98.jpg" alt="" decoding="async"><img src="3b952030ff.jpg" alt="" decoding="async"><img src="6b1de34aa9.jpg" alt="" decoding="async"><img src="b29fed9613.jpg" alt="" decoding="async"><img src="f3305af273.jpg" alt="" decoding="async"><img src="e61f38a225.jpg" alt="" decoding="async"><img src="10d6279cb9.jpg" alt="" decoding="async"><img src="5cfc74606d.jpg" alt="" decoding="async"><img src="0a9fb88d4a.jpg" alt="" decoding="async"><img src="366c228398.jpg" alt="" decoding="async"><img src="209abd2b5d.jpg" alt="" decoding="async"><img src="d0486f7b53.jpg" alt="" decoding="async"><img src="f402d8df33.jpg" alt="" decoding="async"><img src="20a50946b3.jpg" alt="" decoding="async"></figure><div class="col"><p class="eyebrow">2장 기업</p><h2>2026년, 함께 고민한<br>마흔 곳</h2><p class="lead">소공인 컨설팅, 기술닥터, 청정공정, 제조AI&nbsp;스마트공장, 직접&nbsp;자문으로 만난 곳들입니다. 사진은 그&nbsp;가운데 스무&nbsp;곳의 현장입니다.</p><p class="q">좋은 컨설팅은<br><span class="ul">지난번 이야기를 기억하는 데서</span><br>시작합니다.</p></div></div>
 </section>
 
-<section class="s g s10 c2 r" data-n="10" data-c="2" aria-label="문제를 푸는 네 걸음">
-<div class="pc ph both"><figure class="fig"><img src="6facc7ea57.jpg" alt="맞은편 사람들의 이야기를 들으며 손짓으로 설명하는 모습" decoding="async"></figure><div class="col"><p class="eyebrow">2장 기업</p><h2>문제를 푸는 네 걸음</h2><ol class="four"><li><b>초기 진단</b><span>대표님의 이야기를 먼저 듣습니다</span></li><li><b>정밀 진단</b><span>기록과 숫자로 새는 곳을 찾습니다</span></li><li><b>실행</b><span>내일 아침 고칠 한 가지를 정합니다</span></li><li><b>성과 확인</b><span>어제보다 나아졌는지 함께 잽니다</span></li></ol><p class="q">거창한 혁신 계획보다 <span class="ul">내일 아침<br class="m"> 고칠 한 가지</span>를<br class="d"> 정한 공장이<br class="m"> 더 멀리 갔습니다.</p></div></div>
+<section class="s g s10 c2 n" data-n="10" data-c="2" aria-label="문제를 푸는 네 걸음">
+<div class="pc ph both"><div class="col"><p class="eyebrow">2장 기업</p><h2>문제를 푸는 네 걸음</h2><ol class="four"><li><img src="b5a22abb4b.jpg" alt="대표님의 이야기를 마주 앉아 듣는 모습"><b>초기 진단</b><span>대표님의 이야기를 먼저 듣습니다</span></li><li><img src="ec507832ab.jpg" alt="공책의 기록과 노트북을 함께 살피는 모습"><b>정밀 진단</b><span>기록과 숫자로 새는 곳을 찾습니다</span></li><li><img src="278544e3b6.jpg" alt="공장 바닥에 몸을 낮춰 장치를 함께 만지는 모습"><b>실행</b><span>내일 아침 고칠 한 가지를 정합니다</span></li><li><img src="09ad45ddc2.jpg" alt="장치의 숫자판을 들여다보는 모습"><b>성과 확인</b><span>어제보다 나아졌는지 함께 잽니다</span></li></ol><p class="q">거창한 혁신 계획보다 <span class="ul">내일 아침<br class="m"> 고칠 한 가지</span>를<br class="d"> 정한 공장이<br class="m"> 더 멀리 갔습니다.</p></div></div>
 </section>
 
 <section class="s g s11 c2 r" data-n="11" data-c="2" aria-label="늘 든든한 길잡이">
@@ -473,19 +492,19 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s12 c3 l" data-n="12" data-c="3" aria-label="다시 학생이 되다">
-<div class="pc ph both"><figure class="fig duo"><img src="990bfe0678.jpg" alt="나무집 거실 탁자에 둘러앉아 공부하는 원우들" decoding="async"><img data-z src="053de3a7b3.jpg" alt="강의실에 모여 앉은 원우들" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>예순을 넘겨<br>다시 학생이 되었습니다</h2><p class="lead">“그 나이에 박사학위 받아서<br>뭐 하시려고요?”</p><p class="q">기술이 기다려 주지<br class="m"> 않기 때문입니다.<br><span class="ul">배움을 멈추는 순간,<br>경험도 의미를 잃습니다.</span></p><div class="one"><small>2026년의 한 줄</small><p>함께 공부하고, 함께 성장하자</p></div></div></div>
+<div class="pc ph both"><figure class="fig duo"><img src="484811abe3.jpg" alt="나무집 거실 탁자에 둘러앉아 공부하는 원우들" decoding="async"><img data-z src="053de3a7b3.jpg" alt="강의실에 모여 앉은 원우들" decoding="async"></figure><div class="col"><p class="eyebrow">3장 AI 스마트팩토리 융합공학과 박사과정</p><h2>예순을 넘겨<br>다시 학생이 되었습니다</h2><p class="lead">“그 나이에 박사학위 받아서<br>뭐 하시려고요?”</p><p class="q">기술이 기다려 주지<br class="m"> 않기 때문입니다.<br><span class="ul">배움을 멈추는 순간,<br>경험도 의미를 잃습니다.</span></p><div class="one"><small>2026년의 한 줄</small><p>함께 공부하고, 함께 성장하자</p></div></div></div>
 </section>
 
 <section class="s g s13 c3 r" data-n="13" data-c="3" aria-label="645쪽에서 653쪽까지">
-<div class="pc ph both"><figure class="fig"><img src="208c185e6f.jpg" alt="학술대회에서 마이크를 들고 발표하는 모습" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>645쪽에서<br class="m"> 653쪽까지</h2><p class="lead">작은 공장의 기록을 AI가 읽게 하는 법.<br>처음 쓴 등재논문이 12월 학회지에<br class="m"> 실렸습니다. 함께 공부한 원우들의<br class="m"> 논문까지<br class="d"> 나란히 다섯 편이었습니다.</p><div class="toc" aria-hidden="true"><i style="--w:72%"><u></u></i><i style="--w:58%"><u></u></i><i style="--w:81%" class=me><u></u></i><i style="--w:66%"><u></u></i><i style="--w:75%"><u></u></i></div><p class="q">혼자 받은 상장은 벽에 걸리지만,<br><span class="ul">함께 이름을 올린 목차는</span><br>서로에게 건네게 됩니다.</p></div></div>
+<div class="pc ph both"><figure class="fig"><img src="adb795363f.jpg" alt="학술대회에서 마이크를 들고 발표하는 모습" decoding="async"></figure><div class="col"><p class="eyebrow">3장 AI 스마트팩토리 융합공학과 박사과정</p><h2>645쪽에서<br class="m"> 653쪽까지</h2><p class="lead">작은 공장의 기록을 AI가 읽게 하는 법.<br>처음 쓴 등재논문이 12월 학회지에<br class="m"> 실렸습니다. 함께 공부한 원우들의<br class="m"> 논문까지<br class="d"> 나란히 다섯 편이었습니다.</p><div class="toc" aria-hidden="true"><i style="--w:72%"><u></u></i><i style="--w:58%"><u></u></i><i style="--w:81%" class=me><u></u></i><i style="--w:66%"><u></u></i><i style="--w:75%"><u></u></i></div><p class="q">혼자 받은 상장은 벽에 걸리지만,<br><span class="ul">함께 이름을 올린 목차는</span><br>서로에게 건네게 됩니다.</p></div></div>
 </section>
 
 <section class="s g s14 c3 r" data-n="14" data-c="3" aria-label="무한도전">
-<div class="pc ph both"><figure class="fig duo"><img src="0a2d1d943e.jpg" alt="제주 바닷가 난간 앞에서 손을 번쩍 든 원우들" decoding="async"><img data-z src="d81bc70480.jpg" alt="바닷가 배 위에 나란히 앉은 원우들" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>원우회장의 무한도전</h2><ul class="mu"><li><b>무</b>조건 도와주자</li><li><b>한</b>없이 도와주자</li><li><b>도</b>와 달라 말하기 전에 돕자</li><li><b>전</b>화하기 전에 먼저 돕자</li></ul><p class="lead">4월 원우회를 시작해 워크숍, 강릉, 전주, 제주까지 함께 다녔습니다. 내게 당연한 경험이 누군가에게는 몇 달을 아껴 주는 답이 되었습니다.</p></div></div>
+<div class="pc ph both"><figure class="fig duo"><img src="0a2d1d943e.jpg" alt="제주 바닷가 난간 앞에서 손을 번쩍 든 원우들" decoding="async"><img data-z src="d81bc70480.jpg" alt="바닷가 배 위에 나란히 앉은 원우들" decoding="async"></figure><div class="col"><p class="eyebrow">3장 AI 스마트팩토리 융합공학과 박사과정</p><h2>원우회장의 무한도전</h2><ul class="mu"><li><b>무</b>조건 도와주자</li><li><b>한</b>없이 도와주자</li><li><b>도</b>와 달라 말하기 전에 돕자</li><li><b>전</b>화하기 전에 먼저 돕자</li></ul><p class="lead">4월 원우회를 시작해 워크숍, 강릉, 전주, 제주까지 함께 다녔습니다. 내게 당연한 경험이 누군가에게는 몇 달을 아껴 주는 답이 되었습니다.</p></div></div>
 </section>
 
 <section class="s g s15 c3 l" data-n="15" data-c="3" aria-label="촛불을 하나씩">
-<div class="pc ph both"><figure class="fig duo"><img src="cb0499cbeb.jpg" alt="불을 끄고 둘러앉아 저마다 촛불을 든 원우들" decoding="async"><img data-z src="e29bb576cc.jpg" alt="촛불을 켠 탁자에 둘러앉은 종강식" decoding="async"></figure><div class="col"><p class="eyebrow">3장 박사과정과 원우회</p><h2>불을 끄고,<br>촛불을 하나씩</h2><p class="lead">낮에는 일터를 지키고, 밤에는 논문을 붙들었습니다. 그&nbsp;시간을 버티게 한 것은 결국 사람이었습니다.</p><p class="q"><span class="ul">소망은 작고 분명할수록</span><br>오래 갑니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>더 깊이 묻고, 더 정직하게 쓰고,<br>더 따뜻하게 이름 부르기</p></div></div></div>
+<div class="pc ph both"><figure class="fig duo"><img src="cb0499cbeb.jpg" alt="불을 끄고 둘러앉아 저마다 촛불을 든 원우들" decoding="async"><img data-z src="5cd063c76d.jpg" alt="촛불을 켠 탁자에 둘러앉은 종강식" decoding="async"></figure><div class="col"><p class="eyebrow">3장 AI 스마트팩토리 융합공학과 박사과정</p><h2>불을 끄고,<br>촛불을 하나씩</h2><p class="lead">낮에는 일터를 지키고, 밤에는 논문을 붙들었습니다. 그&nbsp;시간을 버티게 한 것은 결국 사람이었습니다.</p><p class="q"><span class="ul">소망은 작고 분명할수록</span><br>오래 갑니다.</p><div class="fill"><small>2027년에 채울 한 가지</small><p>더 깊이 묻고, 더 정직하게 쓰고,<br>더 따뜻하게 이름 부르기</p></div></div></div>
 </section>
 
 <section class="s g s16 c4 r" data-n="16" data-c="4" aria-label="글로 붙잡은 시간">
@@ -493,7 +512,7 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s17 c4 l" data-n="17" data-c="4" aria-label="책이 불러 모은 사람들">
-<div class="pc ph both"><figure class="fig duo"><img src="71fb970996.jpg" alt="7월 출판기념회, 포스터와 책 옆에서 이야기하는 모습" decoding="async" style="object-position:100% 42%"><img data-z src="39e76d60ee.jpg" alt="9월 특강과 출판기념회 자리를 채운 분들의 뒷모습" decoding="async"></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>책이 사람을<br>불러 모았습니다</h2><p class="lead">7월에는 소나무 숲에서 고향 분들이, 9월에는 추석을 앞둔 월요일 저녁 기업 대표님 예순여&nbsp;분이 함께해 주셨습니다.</p><p class="q">강의는 제가 했지만,<br><span class="ul">그 시간을 채워 주신 건<br>여러분</span>이셨습니다.</p></div></div>
+<div class="pc ph both"><figure class="fig duo"><img src="71fb970996.jpg" alt="7월 출판기념회, 포스터와 책 옆에서 이야기하는 모습" decoding="async" style="object-position:100% 42%"><img data-z src="4731258e86.jpg" alt="9월 특강과 출판기념회 자리를 채운 분들의 뒷모습" decoding="async"></figure><div class="col"><p class="eyebrow">4장 사람과 책</p><h2>책이 사람을<br>불러 모았습니다</h2><p class="lead">7월에는 소나무 숲에서 고향 분들이, 9월에는 추석을 앞둔 월요일 저녁 기업 대표님 예순여&nbsp;분이 함께해 주셨습니다.</p><p class="q">강의는 제가 했지만,<br><span class="ul">그 시간을 채워 주신 건<br>여러분</span>이셨습니다.</p></div></div>
 </section>
 
 <section class="s g s18 c4 r" data-n="18" data-c="4" aria-label="AI라는 증폭기">
@@ -521,36 +540,15 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
 </section>
 
 <section class="s g s24 c6 l" data-n="24" data-c="6" aria-label="나를 키운 다섯 가지 배움">
-<div class="pc ph both"><figure class="fig"><img src="b884946743.jpg" alt="청년들 앞에 서서 마이크를 들고 이야기하는 모습" decoding="async"></figure><div class="col"><p class="eyebrow">6장 성장과 희망</p><h2>나를 키운<br>다섯 가지 배움</h2><ul class="five"><li>배움을 지키는 힘은 재능이 아니라 <b>꾸준함</b></li><li>배운 것은 <b>쓰일 때</b> 비로소 내 것이 된다</li><li><b>모르는 것을 묻는 일</b>은 부끄럽지 않다</li><li><b>비운 자리</b>에 새로운 배움이 들어온다</li><li>높이 쌓은 것보다 <b>깊이</b> 스민 것이 오래 남는다</li></ul></div></div>
+<div class="pc ph both"><figure class="fig"><img src="8213d1a365.jpg" alt="청년들 앞에 서서 마이크를 들고 이야기하는 모습" decoding="async"></figure><div class="col"><p class="eyebrow">6장 성장과 희망</p><h2>나를 키운<br>다섯 가지 배움</h2><ul class="five"><li>배움을 지키는 힘은 재능이 아니라 <b>꾸준함</b></li><li>배운 것은 <b>쓰일 때</b> 비로소 내 것이 된다</li><li><b>모르는 것을 묻는 일</b>은 부끄럽지 않다</li><li><b>비운 자리</b>에 새로운 배움이 들어온다</li><li>높이 쌓은 것보다 <b>깊이</b> 스민 것이 오래 남는다</li></ul></div></div>
 </section>
 
 <section class="s g s25 c6 r" data-n="25" data-c="6" aria-label="아직 자랄 자리">
 <div class="pc ph both"><figure class="fig"><img src="f9568071e4.jpg" alt="텃밭 흙을 뚫고 올라온 상추와 어린잎" decoding="async"></figure><div class="col"><p class="eyebrow">6장 성장과 희망</p><h2>모자람은<br>아직 자랄 자리입니다</h2><ul class="pen5"><li>제자들의 일터로 찾아가기</li><li>회원사 방문 다시 시작하기</li><li>더 깊이 묻고, 더 정직하게 쓰기</li><li>만든 손과 이름을 묻기</li><li>고맙다는 말, 미루지 않기</li></ul><p class="q">성찰의 끝에서 나는<br>후회가 아니라 <span class="ul">희망</span>을 만납니다.</p></div></div>
 </section>
 
-<section class="s s26" data-n="26" data-c="6" aria-label="2027년 네 가지 희망">
-  <div class="pc">
-  <img class="bg" src="bbee36916d.jpg" alt="첫 화면과 같은 바다에 해가 떠오른 아침">
-  <h2>2027년, 네 가지 희망</h2>
-  <ul class="hopes">
-    <li><em>제자들과 소기업 대표</em><p>일터로, 공장으로</p><b>먼저 찾아가겠습니다</b><span>도움이 되는 삶</span></li>
-    <li><em>박사과정 원우회</em><p>함께 묻고</p><b>함께 쓰겠습니다</b><span>함께 공부하고 성장하는 삶</span></li>
-    <li><em>GAMPX 최고경영자과정</em><p>AI 시대를 살아가는 법을</p><b>나누겠습니다</b><span>생각을 나누어 주변과 함께 자라는 삶</span></li>
-    <li><em>현장의 한 줄 기록</em><p>회사를 살리는</p><b>길을 찾겠습니다</b><span>새로운 것에 도전하며 나를 증폭시키는 삶</span></li>
-  </ul>
-  <p class="close">미래는 현재의 나를 통해서 만들어집니다.</p>
-  </div>
-  <div class="ph">
-    <div class="pbg"><img src="a9a44e18cd.jpg" alt="첫 화면과 같은 바다에 해가 떠오른 아침"></div>
-    <div class="in top"><h2>2027년, 네 가지 희망</h2>
-      <ul class="hopes">
-    <li><em>제자들과 소기업 대표</em><p>일터로, 공장으로</p><b>먼저 찾아가겠습니다</b><span>도움이 되는 삶</span></li>
-    <li><em>박사과정 원우회</em><p>함께 묻고</p><b>함께 쓰겠습니다</b><span>함께 공부하고 성장하는 삶</span></li>
-    <li><em>GAMPX 최고경영자과정</em><p>AI 시대를 살아가는 법을</p><b>나누겠습니다</b><span>생각을 나누어 주변과 함께 자라는 삶</span></li>
-    <li><em>현장의 한 줄 기록</em><p>회사를 살리는</p><b>길을 찾겠습니다</b><span>새로운 것에 도전하며 나를 증폭시키는 삶</span></li>
-  </ul></div>
-    <p class="in close">미래는 현재의 나를 통해서 만들어집니다.</p>
-  </div>
+<section class="s g s26 c6 n hp hA hI" data-n="26" data-c="6" aria-label="2027년 네 가지 희망">
+<div class="pc ph both"><div class="col"><h2>2027년, 네 가지 희망</h2><ol class="hp4"><li><img src="d6573ca4b9.jpg" alt=""><div><em>씨앗</em><div class="t"><b>오늘 만난 분께<br class="d"> 작은 씨앗 하나</b><small>청년과 소기업 대표 곁에서</small></div></div></li><li><img src="f5f5081db1.jpg" alt=""><div><em>뿌리</em><div class="t"><b>높이보다 깊이,<br class="d"> 함께 내리는 뿌리</b><small>AI 스마트팩토리<br class="d"> 융합공학과 박사과정에서</small></div></div></li><li><img src="85ce73ef70.jpg" alt=""><div><em>그늘</em><div class="t"><b>나눌수록 넓어지는<br class="d"> 생각의 그늘</b><small>글과 강의를 나누는 자리에서</small></div></div></li><li><img src="bc9cccd0f2.jpg" alt=""><div><em>새순</em><div class="t"><b>예순의 가지에도<br class="d"> 새순은 돋습니다</b><small>처음 가 보는 길에서</small></div></div></li></ol><p class="end">미래는 현재의 나를 통해서<br class="m"> 만들어집니다.</p></div></div>
 </section>
 
 <section class="s g s27 c6 l" data-n="27" data-c="6" aria-label="당신의 첫 줄">
@@ -594,11 +592,11 @@ h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance}
   $('mode').onclick=function(){forced=deck()?'phone':'deck';mode();fit()};
   function box(e){var g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()}
   function over(s,ph){var R=s.getBoundingClientRect(),m=R.width*.02,bad=false,q=s.querySelector(ph?'.ph':'.pc'),P=[];
-    var G=s.classList.contains('g'),y=G?R.height*(ph?.016:.03):2;q.querySelectorAll('h1,h2,p,b,em,small,.g li,span:not(.pen),blockquote').forEach(function(e){var c=box(e),l=e.closest('.hopes li'),b=l&&l.getBoundingClientRect(),k=l&&parseFloat(getComputedStyle(l).paddingRight)-1;if(!c.width)return;if(c.right>R.right-m||c.bottom>R.bottom-y||c.top<R.top+y||(l&&(c.right>b.right-k||c.bottom>b.bottom-3||c.top<b.top+3)))bad=true});
+    var G=s.classList.contains('g'),y=G?R.height*(ph?.016:.03):2;q.querySelectorAll('h1,h2,p,b,em,small,.g:not(.hp) li,span:not(.pen),blockquote').forEach(function(e){var c=box(e),l=e.closest('.hopes li'),b=l&&l.getBoundingClientRect(),k=l&&parseFloat(getComputedStyle(l).paddingRight)-1;if(!c.width)return;if(c.right>R.right-m||c.bottom>R.bottom-y||c.top<R.top+y||(l&&(c.right>b.right-k||c.bottom>b.bottom-3||c.top<b.top+3)))bad=true});
     if(G){var u=q.querySelector('.col').lastElementChild.getBoundingClientRect(),v=q.querySelector('h2');if(u.bottom>R.bottom-y)bad=true;if(box(v).right>q.querySelector('.col').getBoundingClientRect().right-(ph?R.width*.05:0))bad=true}
     if(G);else if(ph)P=[].map.call(q.querySelectorAll('.in'),function(e){var r=e.getBoundingClientRect(),u=e.querySelector('.hopes');return{t:r.top,b:u?u.getBoundingClientRect().bottom:r.bottom}});
     else{var h=q.querySelector('.hopes'),c=q.querySelector('.close');if(h&&c)P=[{t:0,b:h.getBoundingClientRect().bottom},{t:c.getBoundingClientRect().top,b:1e9}];h=q.querySelector('.steps');c=q.querySelector('.txt');if(h&&c)P=[{t:0,b:c.getBoundingClientRect().bottom},{t:h.getBoundingClientRect().top,b:1e9}]}
-    for(var k=1;k<P.length;k++)if(P[k-1].b>P[k].t-4)bad=true;return bad}
+    for(var k=1;k<P.length;k++)if(P[k-1].b>P[k].t-4)bad=true;q.querySelectorAll('.hp4 li').forEach(function(l){var b=l.getBoundingClientRect(),d=l.querySelector('div').getBoundingClientRect();if(d.top<b.top+3||d.bottom>b.bottom-1)bad=true;l.querySelectorAll('em,b,small').forEach(function(e){if(box(e).right>b.right-4)bad=true})});return bad}
   function fit(){var z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1,ph=!deck();S.forEach(function(s){for(var f=1;f>.5;f-=.03){s.style.setProperty('--z',(z*f).toFixed(3));if(!over(s,ph))break}})}
   $('motion').onclick=function(){var on=B.classList.toggle('move');this.textContent=on?'움직임 끄기':'움직임 켜기';this.setAttribute('aria-pressed',on)};
   function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){})}
