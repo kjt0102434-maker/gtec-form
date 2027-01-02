@@ -1,8 +1,3 @@
-// 한 번 연 뒤에는 인터넷이 없어도 열리게 저장해 둔다. 인터넷이 되면 늘 새 판을 먼저 받는다.
-const P='plan2027-pub-',C=P+'a01a7e01f173',L=["./", "0ced8e695201.jpg", "246293972436.woff2", "267a5548f064.webp", "28758cb2fa7e.webp", "334c4f02187f.webp", "3485ff47833c.webp", "3f744e412763.webp", "43209beabbb5.webp", "526220ce7988.webp", "5d2a5d00c824.webp", "62978751a40b.webp", "70fb3c932738.webp", "7162d97e2ce0.webp", "79fa65ce5782.webp", "8abff08d161d.webp", "8e7bd5bee50d.webp", "8f282b8da845.webp", "961580d49cf5.webp", "97827a2c495f.woff2", "a4a8aa34923d.webp", "ae7c5061616d.webp", "app.webmanifest", "b9b7a16b4d0f.webp", "d3c87b6a42b8.webp", "d529f2f3e328.webp", "d530d06c477a.webp", "dae638bfdb71.jpg", "dafeaabc5940.webp", "f345964b41c8.webp", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask.png", "thumb.jpg"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
- if(r.mode==='navigate'){e.respondWith((async()=>{const old=()=>caches.open(C).then(c=>c.match('./'));
-  try{return await Promise.race([fetch(r).then(x=>{if(!x.ok)throw 0;return x}),new Promise((_,n)=>setTimeout(n,5000))])}catch(_){return await old()||fetch(r)}})());return}
- e.respondWith(caches.open(C).then(c=>c.match(r)).then(x=>x||fetch(r)))});
+// 앱 설치를 뺐으므로 전에 저장해 둔 것을 지우고 스스로 꺼진다
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('plan2027-pub-'))await caches.delete(k);await self.registration.unregister()})()));
