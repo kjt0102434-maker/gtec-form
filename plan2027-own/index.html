@@ -6,14 +6,14 @@ if(!(/iPhone|iPad|iPod/.test(U)||(/Macintosh/.test(U)&&navigator.maxTouchPoints>
 <body><img src="thumb.jpg?v=2" alt="2027년 나의 삶 계획도, 비공개용 손익 포함">
 <form id="f"><label for="p">비밀번호를 넣어 주세요</label><input id="p" type="password" inputmode="numeric" autocomplete="off" required><button id="b">열기</button><p id="m" role="status"></p></form>
 <script>
-(function(){var S='SpcUmSSz0b8oveH+3CiPMA==',N=600000,$=function(i){return document.getElementById(i)},k=new URLSearchParams(location.search).get('k')||''||(function(){try{return localStorage.getItem('plan2027-own-k')||''}catch(_){return ''}})(),d;
+(function(){var S='IslIhhRdl8omUiBAYkPAlA==',N=600000,$=function(i){return document.getElementById(i)},k=new URLSearchParams(location.search).get('k')||''||(function(){try{return localStorage.getItem('plan2027-own-k')||''}catch(_){return ''}})(),d;
 function say(t){$('m').textContent=t}
 function un(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 if(!k)say('카톡으로 받은 링크를 눌러 열어 주세요');
-else d=fetch('data.bin?v=172cb98ad6').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null});
+else d=fetch('data.bin?v=4dda24f6b0').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null});
 $('f').addEventListener('submit',async function(e){e.preventDefault();if(!k)return say('카톡으로 받은 링크를 눌러 열어 주세요');
  $('b').disabled=true;say('여는 중입니다…');var h;
- try{var x=await d;if(!x){d=fetch('data.bin?v=172cb98ad6').then(function(r){return r.ok?r.arrayBuffer():null}).catch(function(){return null});x=await d}
+ try{var x=await d;if(!x){d=fetch('data.bin?v=4dda24f6b0').then(function(r){return r.ok?r.arrayBuffer():null}).catch(function(){return null});x=await d}
   if(!x){say('인터넷 연결을 확인하고 다시 눌러 주세요');$('b').disabled=false;return}
   var w=$('p').value.replace(/\D/g,''),m=await crypto.subtle.importKey('raw',new TextEncoder().encode(w+'|'+k),'PBKDF2',false,['deriveKey']),
   a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(S),iterations:N},m,{name:'AES-GCM',length:256},false,['decrypt']);
